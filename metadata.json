@@ -1,0 +1,6 @@
+{
+  "name": "NTL Dezign — Minimalist Creative Portfolio",
+  "description": "Website portfolio phong cách tối giản, nghệ thuật dành cho studio thiết kế NTL Dezign, phục vụ doanh nghiệp tìm kiếm giải pháp nhận diện thương hiệu và thiết kế số.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
