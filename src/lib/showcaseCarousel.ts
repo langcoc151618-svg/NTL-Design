@@ -1,5 +1,5 @@
 /**
- * Pure state machine & easing math for the 3-slide interactive 3D showcase.
+ * Pure state machine & easing math for the 4-slide interactive 3D showcase.
  * Decoupled from Three.js / DOM for deterministic node:test verification.
  */
 
@@ -13,21 +13,27 @@ export interface ShowcaseSlideMeta {
 export const ABOUT_SHOWCASE_SLIDES: readonly ShowcaseSlideMeta[] = [
   {
     id: 'id-badge',
-    src: '/assets/aistudio/1100_e14ba600.png',
+    src: '/assets/aistudio/1100_e8c5adf2.png',
     alt: 'Nhân vật 3D Nguyễn Thế Lĩnh cầm thẻ nhận diện',
-    accentHex: 0x5b3df5,
+    accentHex: 0x0d9488,
+  },
+  {
+    id: 'creative-van',
+    src: '/assets/aistudio/des7_6cf15601.png',
+    alt: 'Nhân vật 3D Nguyễn Thế Lĩnh trên chuyến xe sáng tạo',
+    accentHex: 0xe11d48,
+  },
+  {
+    id: 'retro-desk',
+    src: '/assets/aistudio/des4_8b946c97.png',
+    alt: 'Nhân vật 3D Nguyễn Thế Lĩnh ngồi bàn làm việc cổ điển cùng tai nghe',
+    accentHex: 0x0284c7,
   },
   {
     id: 'swivel-chair',
     src: '/assets/aistudio/des6_810dd005.png',
     alt: 'Nhân vật 3D Nguyễn Thế Lĩnh thư giãn trên ghế xoay cùng ghi chú sáng tạo',
     accentHex: 0x22a861,
-  },
-  {
-    id: 'creative-leap',
-    src: '/assets/aistudio/des5_89fbeef4.png',
-    alt: 'Nhân vật 3D Nguyễn Thế Lĩnh bật nhảy cùng bộ công cụ thiết kế đồ họa',
-    accentHex: 0xff5a1f,
   },
 ];
 

@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ABOUT_SHOWCASE_SLIDES, ShowcaseCarouselController } from './showcaseCarousel.ts';
 
-test('ShowcaseCarouselController cycles cleanly through all 3 slides and wraps around', () => {
+test('ShowcaseCarouselController cycles cleanly through all 4 slides and wraps around', () => {
   const ctrl = new ShowcaseCarouselController(ABOUT_SHOWCASE_SLIDES.length, 0.5);
   assert.equal(ctrl.activeIndex, 0);
-  assert.equal(ctrl.slideCount, 3);
+  assert.equal(ctrl.slideCount, 4);
 
   // Trigger next (0 -> 1)
   ctrl.next();
@@ -25,10 +25,14 @@ test('ShowcaseCarouselController cycles cleanly through all 3 slides and wraps a
   assert.equal(ctrl.transitioning, false);
   assert.equal(ctrl.activeIndex, 1);
 
-  // Next (1 -> 2 -> 0)
+  // Next (1 -> 2 -> 3 -> 0)
   ctrl.next();
   for (let i = 0; i < 12; i++) ctrl.step(0.05);
   assert.equal(ctrl.activeIndex, 2);
+
+  ctrl.next();
+  for (let i = 0; i < 12; i++) ctrl.step(0.05);
+  assert.equal(ctrl.activeIndex, 3);
 
   ctrl.next();
   for (let i = 0; i < 12; i++) ctrl.step(0.05);
@@ -36,7 +40,7 @@ test('ShowcaseCarouselController cycles cleanly through all 3 slides and wraps a
 });
 
 test('ShowcaseCarouselController freezes motionTime when paused while still allowing manual Next transitions', () => {
-  const ctrl = new ShowcaseCarouselController(3, 0.4);
+  const ctrl = new ShowcaseCarouselController(4, 0.4);
   ctrl.step(0.05);
   assert.ok(ctrl.motionTime > 0);
 

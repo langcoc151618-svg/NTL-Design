@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NTL Dezign — Minimalist Creative Portfolio</title>
+    <title>NTL Dezign</title>
     <meta
       name="description"
-      content="Website portfolio phong cách tối giản, nghệ thuật dành cho studio thiết kế NTL Dezign, phục vụ doanh nghiệp tìm kiếm giải pháp nhận diện thương hiệu và thiết kế số."
+      content="NTL Dezign"
     />
-    <meta property="og:title" content="NTL Dezign — Minimalist Creative Portfolio" />
+    <meta property="og:title" content="NTL Dezign" />
     <meta
       property="og:description"
-      content="Giải pháp nhận diện thương hiệu, hệ thống thị giác và thiết kế số tối giản, nghệ thuật dành cho doanh nghiệp."
+      content="NTL Dezign"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -2299,6 +2299,59 @@
         }
       }
 
+      .pricing-numbered-head,
+      .pricing-numbered-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(96px, 0.55fr) minmax(110px, 0.65fr);
+        align-items: center;
+        gap: 16px;
+        padding: 16px 28px;
+      }
+
+      .pricing-numbered-head {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .pricing-numbered-head span:nth-child(2),
+      .pricing-numbered-row .pricing-table-unit {
+        text-align: center;
+      }
+
+      .pricing-numbered-head span:last-child,
+      .pricing-numbered-row .pricing-table-price {
+        text-align: right;
+      }
+
+      .pricing-numbered-row {
+        border-bottom: 1px solid var(--line);
+        transition: background-color 160ms var(--ease);
+      }
+
+      .pricing-numbered-row:last-child {
+        border-bottom: 0;
+      }
+
+      .pricing-numbered-row:hover {
+        background: #f0fdfa;
+      }
+
+      .pricing-numbered-row:hover .pricing-table-price {
+        color: #0f766e;
+      }
+
+      .pricing-numbered-row.is-span .pricing-table-item {
+        grid-column: 1 / -1;
+      }
+
       /* ================================================================
          SECTION 7: LIÊN HỆ (CONTACT FORM)
       ================================================================ */
@@ -3104,6 +3157,13 @@
           font-size: 0.8125rem;
         }
 
+        .pricing-numbered-head,
+        .pricing-numbered-row {
+          grid-template-columns: minmax(0, 1fr) auto auto;
+          padding: 13px 16px;
+          gap: 10px;
+        }
+
         .service-card {
           padding: 26px 22px;
         }
@@ -3407,7 +3467,7 @@
               >
                 <div class="about-character-tilt" id="aboutCharacterTilt">
                   <img
-                    src="/assets/aistudio/1100_e14ba600.png"
+                    src="/assets/aistudio/1100_e8c5adf2.png"
                     alt="Nhân vật 3D Nguyễn Thế Lĩnh cầm thẻ nhận diện"
                     class="about-character-img"
                     id="aboutCharacterImg"
@@ -5155,9 +5215,9 @@
             id: 'srv-social',
             num: '03',
             title: 'Social Media Design',
-            price: 'từ 8 triệu / tháng',
-            summary: 'Bài đăng, story, video ngắn đồng bộ thương hiệu.',
-            items: ['20 bài / tháng', 'Bộ mẫu Canva'],
+            price: 'từ 4 triệu / tháng',
+            summary: 'Gói thiết kế banner và social post theo tháng',
+            items: ['15-30 bài / tháng', 'Bộ mẫu Canva'],
             meta: 'Theo tháng · Photoshop · After Effects',
           },
         ];
@@ -5289,17 +5349,26 @@
             ],
           },
           {
-            id: 'key-visual',
-            label: 'Key Visual',
-            type: 'table',
+            id: 'bao-bi',
+            label: 'Bao bì',
+            type: 'numbered-table',
+            columns: ['Tên hàng', 'Số lượng', 'Thành tiền'],
             rows: [
-              { item: 'Social Banner', unit: 'Sản phẩm', price: '900K - 2.000K' },
-              { item: 'Resize kích thước', unit: 'Sản phẩm', price: '100K' },
-              { item: 'Video Motion', unit: 'Sản phẩm', price: '2.500K - 4.500K' },
-              { item: 'Video Motion', unit: 'Sản phẩm', price: '2.500K' },
+              { item: 'Tem từ 5cm trở xuống', unit: '1 mẫu', price: '200K' },
+              { item: 'Tem trên 5cm - 8cm', unit: '1 mẫu', price: '400K' },
+              { item: 'Tem trên 8cm - 12cm', unit: '1 mẫu', price: '600K' },
+              { item: 'Tem trên 12cm - 15cm', unit: '1 mẫu', price: '800K' },
+              { item: 'Tem trên 15cm', unit: '1 mẫu', price: '1.000K' },
+              { item: 'Hộp xếp cơ bản size 10cm trở xuống', unit: '1 mẫu', price: '1.500K' },
+              { item: 'Hộp xếp cơ bản size trên 10cm đến 15cm', unit: '1 mẫu', price: '2.300K' },
+              { item: 'Hộp xếp cơ bản size trên 15cm', unit: '1 mẫu', price: '5.000K' },
+              { item: 'Hộp sáng tạo, Kiểu hộp đặc biệt, cách xếp lạ', unit: '1 mẫu', price: '5.000K' },
+              {
+                item: 'Nhãn bộ 2 tem 1 chai, mặt thứ 2 tính 50% giá mặt 1',
+                span: true,
+              },
             ],
-            footnote:
-              'Đơn giá theo từng sản phẩm. Phí sửa tính theo mỗi lần chỉnh sửa ngoài phạm vi.',
+            footnote: 'Kích thước tính theo cạnh dài nhất của nhãn.',
           },
           {
             id: 'ho-so-nang-luc',
@@ -7051,6 +7120,39 @@
                   )
                   .join('')}
               </div>`;
+          } else if (activeTab.type === 'numbered-table') {
+            const cols = activeTab.columns || ['Tên hàng', 'Số lượng', 'Thành tiền'];
+            pricingPanelEl.innerHTML = `
+              <div class="pricing-table-card">
+                <div class="pricing-numbered-head" role="row">
+                  <span>${cols[0]}</span>
+                  <span>${cols[1]}</span>
+                  <span>${cols[2]}</span>
+                </div>
+                ${activeTab.rows
+                  .map((row) =>
+                    row.span
+                      ? `
+                  <div class="pricing-numbered-row is-span" role="row">
+                    <span class="pricing-table-item">${row.item}</span>
+                  </div>`
+                      : `
+                  <div class="pricing-numbered-row" role="row">
+                    <span class="pricing-table-item">${row.item}</span>
+                    <span class="pricing-table-unit">${row.unit}</span>
+                    <span class="pricing-table-price tabular">${row.price}</span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+              ${
+                activeTab.footnote
+                  ? `<p class="pricing-footnote">
+                      <span class="pricing-footnote-star" aria-hidden="true">*</span>
+                      <span>${activeTab.footnote}</span>
+                    </p>`
+                  : ''
+              }`;
           } else {
             pricingPanelEl.innerHTML = `
               <div class="pricing-table-card">
