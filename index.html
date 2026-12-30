@@ -196,12 +196,24 @@
         transition: transform 200ms var(--ease);
       }
 
-      .nav-link:hover,
+      .nav-link:hover {
+        color: #0d9488;
+      }
+
       .nav-link[aria-current='true'] {
         color: var(--ink);
       }
 
-      .nav-link:hover::after,
+      .nav-link[aria-current='true']:hover {
+        color: #0d9488;
+      }
+
+      .nav-link:hover::after {
+        background: #0d9488;
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+
       .nav-link[aria-current='true']::after {
         transform: scaleX(1);
         transform-origin: left center;
@@ -248,6 +260,17 @@
         background: #222222;
       }
 
+      .header-inner .btn-primary:hover {
+        background: #0f766e;
+        border-color: #0f766e;
+      }
+
+      .header-inner .mobile-menu-btn:hover {
+        border-color: #0d9488;
+        color: #0d9488;
+        background: #f0fdfa;
+      }
+
       .btn-secondary {
         background: transparent;
         color: var(--ink);
@@ -260,6 +283,18 @@
 
       .btn-secondary:hover {
         background: var(--ink);
+        color: #ffffff;
+      }
+
+      .hero-cta-row .btn-primary:hover {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+      }
+
+      .hero-cta-row .btn-secondary:hover {
+        background: #0f766e;
+        border-color: #0f766e;
         color: #ffffff;
       }
 
@@ -464,6 +499,8 @@
       }
 
       .hero-monumental {
+        position: relative;
+        overflow: visible;
         margin: 0;
         font-family: var(--font-display);
         font-weight: 900;
@@ -476,6 +513,18 @@
         justify-content: flex-start;
         user-select: none;
         width: 100%;
+      }
+
+      .hero-monumental.is-liquid-ready .hero-monumental-text {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .hero-liquid-canvas {
+        position: absolute;
+        z-index: 2;
+        display: block;
+        pointer-events: none;
       }
 
       .hero-monumental-text {
@@ -496,7 +545,7 @@
         cursor: default;
       }
 
-      .hero-wordmark-char:hover {
+      .hero-monumental:not(.is-liquid-ready) .hero-wordmark-char:hover {
         color: var(--accent);
       }
 
@@ -522,7 +571,7 @@
         display: block;
       }
 
-      .hero-wordmark-wrap:hover .hero-asterisk {
+      .hero-wordmark-wrap:hover .hero-monumental:not(.is-liquid-ready) .hero-asterisk {
         transform: rotate(36deg);
         color: var(--accent);
       }
@@ -659,6 +708,24 @@
         text-wrap: balance;
       }
 
+      #contact-heading,
+      #pricing-heading,
+      #process-heading,
+      #services-heading,
+      #gallery-heading,
+      #aboutHeadingText {
+        transition: color 220ms var(--ease);
+      }
+
+      #contact-heading:hover,
+      #pricing-heading:hover,
+      #process-heading:hover,
+      #services-heading:hover,
+      #gallery-heading:hover,
+      #aboutHeadingText:hover {
+        color: #0d9488;
+      }
+
       .section-desc {
         margin: 14px 0 0 0;
         font-size: 1rem;
@@ -724,14 +791,21 @@
       }
 
       .filter-btn:hover {
-        color: var(--ink);
-        border-color: var(--line);
+        color: #0d9488;
+        background: #f0fdfa;
+        border-color: #0d9488;
       }
 
       .filter-btn[aria-selected='true'] {
         background: var(--ink);
         color: #ffffff;
         border-color: var(--ink);
+      }
+
+      .filter-btn[aria-selected='true']:hover {
+        background: #0f766e;
+        color: #ffffff;
+        border-color: #0f766e;
       }
 
       .gallery-count {
@@ -742,43 +816,112 @@
       }
 
       .bento-grid {
-        column-count: 5;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         column-gap: 16px;
+        row-gap: 0;
+        align-items: start;
       }
 
-      .bento-grid.is-compact-cols,
-      .bento-grid.is-four-cols,
-      .bento-grid.is-five-cols {
-        column-count: initial;
-        display: grid;
+      .bento-grid.is-compact-cols {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-        align-items: start;
+        column-gap: 16px;
       }
 
       .bento-grid.is-four-cols {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: 16px;
       }
 
       .bento-grid.is-five-cols {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 16px;
+        column-gap: 16px;
       }
 
-      .bento-grid.is-compact-cols .project-card,
-      .bento-grid.is-four-cols .project-card,
-      .bento-grid.is-five-cols .project-card {
-        margin-bottom: 0;
+      .bento-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .gallery-empty {
+        grid-column: 1 / -1;
+        padding: 56px 24px;
+        text-align: center;
+        border: 1px dashed var(--line-strong);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink-muted);
+        font-size: 0.9375rem;
+      }
+
+      .gallery-more-wrap {
+        margin-top: 32px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .gallery-more-wrap[hidden] {
+        display: none;
+      }
+
+      .gallery-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 11px 28px;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        border-radius: 2px;
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        transition:
+          background-color 180ms var(--ease),
+          color 180ms var(--ease),
+          border-color 180ms var(--ease),
+          transform 180ms var(--ease);
+      }
+
+      .gallery-more-btn:hover,
+      .gallery-more-btn:focus-visible {
+        background: #0f766e;
+        color: #ffffff;
+        border-color: #0f766e;
+      }
+
+      .gallery-more-count {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        transition: color 180ms var(--ease);
+      }
+
+      .gallery-more-btn:hover .gallery-more-count,
+      .gallery-more-btn:focus-visible .gallery-more-count {
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .gallery-more-icon {
+        flex-shrink: 0;
+        transition: transform 220ms var(--ease);
+      }
+
+      .gallery-more-btn[aria-expanded='true'] .gallery-more-icon {
+        transform: rotate(180deg);
       }
 
       .project-card {
-        display: inline-block;
+        display: block;
         width: 100%;
-        margin-bottom: 20px;
-        break-inside: avoid;
-        -webkit-column-break-inside: avoid;
-        page-break-inside: avoid;
-        vertical-align: top;
+        margin-bottom: 0;
       }
 
       .project-trigger {
@@ -989,13 +1132,17 @@
       }
 
       .about-contact-link:hover {
-        color: var(--ink);
+        color: #0d9488;
         transform: translateX(3px);
       }
 
       .about-contact-link:hover .about-contact-text {
         text-decoration: underline;
         text-underline-offset: 4px;
+      }
+
+      .about-contact-link:hover .about-contact-icon {
+        background: #0d9488;
       }
 
       .about-copy-badge {
@@ -1025,9 +1172,21 @@
         transform: translateX(0);
       }
 
+      .about-contact-copy:hover .about-copy-badge {
+        background: #f0fdfa;
+        border-color: rgba(13, 148, 136, 0.36);
+        color: #0f766e;
+      }
+
       .about-contact-copy.is-copied .about-copy-badge {
         background: #0d0d0d;
         border-color: #0d0d0d;
+        color: #ffffff;
+      }
+
+      .about-contact-copy.is-copied:hover .about-copy-badge {
+        background: #0f766e;
+        border-color: #0f766e;
         color: #ffffff;
       }
 
@@ -1046,6 +1205,7 @@
         font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: -0.02em;
+        transition: background-color 180ms var(--ease);
       }
 
       .about-character-col {
@@ -1117,12 +1277,14 @@
       }
 
       .about-character-stage.is-webgl-ready {
-        padding-bottom: 54px;
+        padding-top: 4px;
+        padding-bottom: 58px;
       }
 
       .about-character-stage.is-webgl-ready .about-character-tilt {
         transform: none !important;
         transition: none;
+        z-index: 2;
       }
 
       .about-character-stage.is-webgl-ready .about-character-img {
@@ -1133,8 +1295,53 @@
         pointer-events: none;
       }
 
+      .about-3d-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .about-3d-grid {
+        position: absolute;
+        inset: 4% 4% 12% 4%;
+        background-image:
+          linear-gradient(to right, rgba(13, 148, 136, 0.065) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(13, 148, 136, 0.065) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 45%, transparent 100%);
+        mask-image: radial-gradient(ellipse 68% 66% at 50% 48%, #000 45%, transparent 100%);
+      }
+
+      .about-3d-crosshair {
+        position: absolute;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 1;
+        color: rgba(15, 118, 110, 0.52);
+        user-select: none;
+      }
+
+      .about-3d-crosshair--top {
+        top: 5%;
+        left: 35%;
+      }
+
+      .about-3d-crosshair--left {
+        top: 34%;
+        left: 11%;
+      }
+
+      .about-3d-crosshair--bottom {
+        bottom: 18%;
+        right: 11%;
+      }
+
       .about-3d-canvas-wrap {
         position: relative;
+        z-index: 2;
         width: 100%;
         min-height: 360px;
         display: block;
@@ -1147,7 +1354,7 @@
         touch-action: none;
       }
 
-      .about-3d-dock {
+      .about-3d-controls {
         position: absolute;
         left: 50%;
         bottom: 10px;
@@ -1155,95 +1362,54 @@
         z-index: 4;
         display: inline-flex;
         align-items: center;
-        gap: 2px;
-        padding: 4px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid var(--line);
-        box-shadow: 0 10px 24px -14px rgba(10, 10, 10, 0.22);
-        max-width: calc(100% - 16px);
+        gap: 10px;
       }
 
-      .about-3d-dock-controls {
+      .about-3d-circle-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
         display: inline-flex;
         align-items: center;
-        gap: 2px;
-      }
-
-      .about-3d-dock-controls[hidden] {
-        display: none;
-      }
-
-      .about-3d-divider {
-        width: 1px;
-        height: 14px;
-        background: var(--line);
-        margin: 0 2px;
-      }
-
-      .about-3d-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        font-family: var(--font-body);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        color: var(--ink-secondary);
-        white-space: nowrap;
+        justify-content: center;
+        background: #ffffff;
+        color: #16161a;
+        border: 1px solid rgba(15, 118, 110, 0.14);
+        box-shadow:
+          0 6px 18px rgba(15, 118, 110, 0.12),
+          0 1px 3px rgba(15, 23, 42, 0.06);
+        cursor: pointer;
         transition:
+          transform 180ms var(--ease),
           background-color 180ms var(--ease),
-          color 180ms var(--ease);
+          color 180ms var(--ease),
+          box-shadow 180ms var(--ease);
       }
 
-      .about-3d-btn:hover,
-      .about-3d-btn:focus-visible {
-        background: var(--surface-hover);
-        color: var(--ink);
+      .about-3d-circle-btn:hover,
+      .about-3d-circle-btn:focus-visible {
+        transform: translateY(-1.5px);
+        background: #f0fdfa;
+        color: #0d9488;
+        box-shadow:
+          0 10px 22px rgba(13, 148, 136, 0.18),
+          0 2px 5px rgba(15, 23, 42, 0.08);
       }
 
-      .about-3d-btn.is-active {
-        background: var(--ink);
+      .about-3d-circle-btn:active {
+        transform: translateY(0) scale(0.95);
+      }
+
+      .about-3d-circle-btn.is-paused {
+        background: #0f766e;
         color: #ffffff;
+        border-color: #0f766e;
       }
 
-      .about-3d-btn.is-active:hover,
-      .about-3d-btn.is-active:focus-visible {
-        background: #232325;
+      .about-3d-circle-btn.is-paused:hover,
+      .about-3d-circle-btn.is-paused:focus-visible {
+        background: #0d9488;
         color: #ffffff;
-      }
-
-      .about-3d-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        font-weight: 500;
-        color: var(--accent);
-        background: var(--accent-soft);
-        white-space: nowrap;
-        transition:
-          background-color 180ms var(--ease),
-          color 180ms var(--ease);
-      }
-
-      .about-3d-toggle:hover,
-      .about-3d-toggle:focus-visible {
-        background: var(--accent);
-        color: #ffffff;
-      }
-
-      .about-3d-chevron {
-        transition: transform 200ms var(--ease);
-      }
-
-      .about-3d-dock.is-collapsed .about-3d-chevron {
-        transform: rotate(180deg);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1275,13 +1441,15 @@
         transition:
           transform 200ms var(--ease),
           border-color 200ms var(--ease),
-          background-color 200ms var(--ease);
+          background-color 200ms var(--ease),
+          box-shadow 200ms var(--ease);
       }
 
       .core-value-card:hover {
         transform: translateY(-2px);
-        border-color: var(--ink);
-        background: #ffffff;
+        border-color: #0d9488;
+        background: #f0fdfa;
+        box-shadow: 0 12px 26px -20px rgba(13, 148, 136, 0.36);
       }
 
       .core-value-icon {
@@ -1292,6 +1460,11 @@
         justify-content: center;
         flex-shrink: 0;
         color: var(--ink);
+        transition: color 200ms var(--ease);
+      }
+
+      .core-value-card:hover .core-value-icon {
+        color: #0d9488;
       }
 
       .core-value-text {
@@ -1330,10 +1503,15 @@
       }
 
       .service-card:hover {
-        background: var(--bg);
-        border-color: var(--ink);
+        background: #f4fdfb;
+        border-color: #0d9488;
         transform: translateY(-3px);
-        box-shadow: 0 18px 36px -26px rgba(10, 10, 10, 0.24);
+        box-shadow: 0 20px 38px -26px rgba(13, 148, 136, 0.34);
+      }
+
+      .service-card:hover .service-card-num,
+      .service-card:hover .service-card-dash {
+        color: #0d9488;
       }
 
       .service-card-main {
@@ -1347,6 +1525,7 @@
         font-weight: 500;
         color: var(--ink-muted);
         margin-bottom: 14px;
+        transition: color 200ms var(--ease);
       }
 
       .service-card-title {
@@ -1451,14 +1630,22 @@
           box-shadow 240ms var(--ease);
       }
 
-      .process-card:hover,
-      .process-card:focus-visible,
       .process-card[aria-pressed='true'] {
         background: var(--ink);
         border-color: var(--ink);
         color: #ffffff;
         transform: translateY(-6px);
         box-shadow: 0 20px 42px -24px rgba(10, 10, 10, 0.48);
+      }
+
+      .process-card:hover,
+      .process-card:focus-visible,
+      .process-card[aria-pressed='true']:hover {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+        transform: translateY(-6px);
+        box-shadow: 0 22px 44px -22px rgba(13, 148, 136, 0.52);
       }
 
       .process-card-top {
@@ -1568,11 +1755,17 @@
       }
 
       .pricing-tab-btn:hover {
-        color: var(--ink);
+        color: #0d9488;
+        background: rgba(13, 148, 136, 0.09);
       }
 
       .pricing-tab-btn[aria-selected='true'] {
         background: var(--ink);
+        color: #ffffff;
+      }
+
+      .pricing-tab-btn[aria-selected='true']:hover {
+        background: #0f766e;
         color: #ffffff;
       }
 
@@ -1581,6 +1774,11 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
         align-items: stretch;
+      }
+
+      .pricing-tier-grid.pricing-tier-grid--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
       }
 
       .pricing-tier-card {
@@ -1595,12 +1793,19 @@
         gap: 28px;
         transition:
           transform 220ms var(--ease),
-          border-color 220ms var(--ease);
+          border-color 220ms var(--ease),
+          box-shadow 220ms var(--ease);
+      }
+
+      .pricing-tier-grid--4 .pricing-tier-card {
+        padding: 26px 20px;
+        gap: 22px;
       }
 
       .pricing-tier-card:hover {
-        border-color: var(--ink);
+        border-color: #0d9488;
         transform: translateY(-3px);
+        box-shadow: 0 20px 40px -26px rgba(13, 148, 136, 0.34);
       }
 
       .pricing-tier-card.is-featured {
@@ -1610,11 +1815,28 @@
         box-shadow: 0 22px 46px -26px rgba(10, 10, 10, 0.48);
       }
 
+      .pricing-tier-card.is-featured:hover {
+        border-color: #14b8a6;
+        box-shadow: 0 24px 48px -24px rgba(13, 148, 136, 0.44);
+      }
+
+      .pricing-tier-card.is-jade {
+        background: linear-gradient(165deg, #0f766e 0%, #0b5d57 100%);
+        border-color: #0f766e;
+        color: #ffffff;
+        box-shadow: 0 22px 46px -24px rgba(13, 148, 136, 0.45);
+      }
+
+      .pricing-tier-card.is-jade:hover {
+        border-color: #2dd4bf;
+        box-shadow: 0 26px 52px -22px rgba(13, 148, 136, 0.56);
+      }
+
       .pricing-tier-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
         min-height: 28px;
         margin-bottom: 14px;
       }
@@ -1632,6 +1854,16 @@
         color: rgba(255, 255, 255, 0.72);
       }
 
+      .pricing-tier-card.is-enterprise .pricing-tier-name {
+        color: #5eead4;
+        font-weight: 600;
+      }
+
+      .pricing-tier-card.is-jade .pricing-tier-name {
+        color: #ccfbf1;
+        font-weight: 600;
+      }
+
       .pricing-badge {
         display: inline-flex;
         align-items: center;
@@ -1644,6 +1876,12 @@
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .pricing-tier-card.is-jade .pricing-badge {
+        background: #ffffff;
+        color: #0f766e;
       }
 
       .pricing-tier-price {
@@ -1654,10 +1892,38 @@
         line-height: 1;
         margin: 0 0 24px 0;
         color: var(--ink);
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
-      .pricing-tier-card.is-featured .pricing-tier-price {
+      .pricing-tier-grid--4 .pricing-tier-price {
+        font-size: clamp(1.5rem, 2.05vw, 1.95rem);
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .pricing-tier-unit {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .pricing-tier-card.is-featured .pricing-tier-price,
+      .pricing-tier-card.is-jade .pricing-tier-price {
         color: #ffffff;
+      }
+
+      .pricing-tier-card.is-featured .pricing-tier-unit {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .pricing-tier-card.is-jade .pricing-tier-unit {
+        color: rgba(204, 251, 241, 0.88);
       }
 
       .pricing-feature-list {
@@ -1671,6 +1937,10 @@
         border-top-color: rgba(255, 255, 255, 0.16);
       }
 
+      .pricing-tier-card.is-jade .pricing-feature-list {
+        border-top-color: rgba(255, 255, 255, 0.22);
+      }
+
       .pricing-feature-item {
         display: flex;
         align-items: flex-start;
@@ -1682,9 +1952,41 @@
         color: var(--ink-secondary);
       }
 
+      .pricing-tier-grid--4 .pricing-feature-item {
+        padding: 10px 0;
+        gap: 10px;
+        font-size: 0.845rem;
+        line-height: 1.45;
+      }
+
       .pricing-tier-card.is-featured .pricing-feature-item {
         border-bottom-color: rgba(255, 255, 255, 0.14);
         color: rgba(255, 255, 255, 0.88);
+      }
+
+      .pricing-tier-card.is-jade .pricing-feature-item {
+        border-bottom-color: rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.93);
+      }
+
+      .pricing-feature-item.is-highlight {
+        margin: 6px -8px 0;
+        padding: 9px 10px;
+        border-radius: 8px;
+        border-bottom: 0;
+        background: #ecfdf8;
+        color: #0f766e;
+        font-weight: 600;
+      }
+
+      .pricing-tier-card.is-jade .pricing-feature-item.is-highlight {
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .pricing-tier-card.is-featured .pricing-feature-item.is-highlight {
+        background: rgba(20, 184, 166, 0.18);
+        color: #ccfbf1;
       }
 
       .pricing-check {
@@ -1700,9 +2002,24 @@
         margin-top: 2px;
       }
 
+      .pricing-feature-item.is-highlight .pricing-check {
+        background: #0f766e;
+        color: #ffffff;
+      }
+
       .pricing-tier-card.is-featured .pricing-check {
         background: #ffffff;
         color: var(--ink);
+      }
+
+      .pricing-tier-card.is-featured .pricing-feature-item.is-highlight .pricing-check {
+        background: #14b8a6;
+        color: #ffffff;
+      }
+
+      .pricing-tier-card.is-jade .pricing-check {
+        background: #ffffff;
+        color: #0f766e;
       }
 
       .pricing-cta {
@@ -1726,7 +2043,8 @@
       }
 
       .pricing-cta:hover {
-        background: var(--ink);
+        background: #0f766e;
+        border-color: #0f766e;
         color: #ffffff;
       }
 
@@ -1737,8 +2055,28 @@
       }
 
       .pricing-tier-card.is-featured .pricing-cta:hover {
-        background: #eaeae4;
-        border-color: #eaeae4;
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #ffffff;
+      }
+
+      .pricing-tier-card.is-jade .pricing-cta {
+        background: #ffffff;
+        border-color: #ffffff;
+        color: #0f766e;
+      }
+
+      .pricing-tier-card.is-jade .pricing-cta:hover {
+        background: #0a0a0a;
+        border-color: #0a0a0a;
+        color: #ffffff;
+      }
+
+      @media (max-width: 1180px) {
+        .pricing-tier-grid.pricing-tier-grid--4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+        }
       }
 
       .pricing-table-card {
@@ -1783,7 +2121,11 @@
       }
 
       .pricing-table-row:hover {
-        background: var(--surface);
+        background: #f0fdfa;
+      }
+
+      .pricing-table-row:hover .pricing-table-price {
+        color: #0f766e;
       }
 
       .pricing-table-item {
@@ -1819,6 +2161,142 @@
         color: var(--accent);
         font-weight: 800;
         line-height: 1;
+      }
+
+      .pricing-groups-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .pricing-group-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        overflow: hidden;
+      }
+
+      .pricing-group-card.is-accent {
+        border-color: rgba(13, 148, 136, 0.28);
+      }
+
+      .pricing-group-header {
+        padding: 22px 28px 18px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pricing-group-card.is-accent .pricing-group-header {
+        background: linear-gradient(180deg, #f0fdfa 0%, #f7fdfa 100%);
+        border-bottom-color: rgba(13, 148, 136, 0.16);
+      }
+
+      .pricing-group-eyebrow {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0d9488;
+        margin-bottom: 4px;
+      }
+
+      .pricing-group-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .pricing-group-head,
+      .pricing-group-row {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 12px;
+        padding: 16px 28px;
+      }
+
+      .pricing-group-head {
+        background: rgba(247, 247, 245, 0.55);
+        border-bottom: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .pricing-group-head span:last-child {
+        text-align: right;
+      }
+
+      .pricing-group-row {
+        border-bottom: 1px solid var(--line);
+        transition: background-color 160ms var(--ease);
+      }
+
+      .pricing-group-row:last-child {
+        border-bottom: 0;
+      }
+
+      .pricing-group-row:hover {
+        background: #f0fdfa;
+      }
+
+      .pricing-group-row:hover .pricing-table-price {
+        color: #0f766e;
+      }
+
+      .pricing-group-index {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #0d9488;
+      }
+
+      .pricing-group-item-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .pricing-group-sub {
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--ink-muted);
+        line-height: 1.45;
+      }
+
+      .pricing-group-rows {
+        flex: 1 1 auto;
+      }
+
+      .pricing-group-note {
+        margin: 0;
+        padding: 16px 28px 20px;
+        border-top: 1px solid rgba(13, 148, 136, 0.16);
+        background: #f0fdfa;
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: #115e59;
+      }
+
+      @media (max-width: 900px) {
+        .pricing-groups-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
       }
 
       /* ================================================================
@@ -1905,7 +2383,8 @@
       }
 
       .contact-pill-primary:hover {
-        background: #222222;
+        background: #0f766e;
+        border-color: #0f766e;
       }
 
       .contact-pill-arrow {
@@ -1933,8 +2412,9 @@
       }
 
       .contact-pill-secondary:hover {
-        border-color: var(--ink);
-        background: #ffffff;
+        border-color: #0d9488;
+        background: #f0fdfa;
+        color: #0f766e;
       }
 
       .contact-pill-copy-icon {
@@ -1958,14 +2438,20 @@
       }
 
       .contact-pill-secondary:hover .contact-pill-copy-icon {
-        background: rgba(10, 10, 10, 0.11);
+        background: rgba(13, 148, 136, 0.15);
+        color: #0f766e;
       }
 
-      .contact-pill-secondary.is-copied,
-      .contact-pill-secondary.is-copied:hover {
+      .contact-pill-secondary.is-copied {
         background: var(--ink);
         color: #ffffff;
         border-color: var(--ink);
+      }
+
+      .contact-pill-secondary.is-copied:hover {
+        background: #0f766e;
+        color: #ffffff;
+        border-color: #0f766e;
       }
 
       .contact-pill-secondary.is-copied .contact-pill-copy-icon {
@@ -2032,7 +2518,7 @@
       }
 
       .contact-social-link:hover {
-        color: var(--ink);
+        color: #0d9488;
       }
 
       .form-grid {
@@ -2203,7 +2689,7 @@
       }
 
       .footer-links a:hover {
-        color: var(--ink);
+        color: #0d9488;
         text-decoration: underline;
         text-underline-offset: 4px;
       }
@@ -2436,27 +2922,24 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .bento-grid {
-          column-count: 3;
-          column-gap: 16px;
-        }
-
+        .bento-grid,
         .bento-grid.is-compact-cols,
         .bento-grid.is-five-cols {
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 16px;
+          column-gap: 14px;
         }
 
         .bento-grid.is-four-cols {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
+          column-gap: 14px;
         }
 
         .process-cards-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .pricing-tier-grid {
+        .pricing-tier-grid,
+        .pricing-tier-grid.pricing-tier-grid--4 {
           grid-template-columns: 1fr;
         }
 
@@ -2512,20 +2995,20 @@
           grid-template-columns: 1fr;
         }
 
-        .bento-grid {
-          column-count: 2;
-          column-gap: 12px;
-        }
-
+        .bento-grid,
         .bento-grid.is-compact-cols,
         .bento-grid.is-four-cols,
         .bento-grid.is-five-cols {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 12px;
+        }
+
+        .bento-col {
           gap: 12px;
         }
 
         .project-card {
-          margin-bottom: 14px;
+          margin-bottom: 0;
         }
 
         .project-visual {
@@ -2602,6 +3085,22 @@
         }
 
         .pricing-table-unit {
+          font-size: 0.8125rem;
+        }
+
+        .pricing-group-header {
+          padding: 18px 18px 14px;
+        }
+
+        .pricing-group-head,
+        .pricing-group-row {
+          grid-template-columns: 26px minmax(0, 1fr) auto;
+          padding: 14px 18px;
+          gap: 10px;
+        }
+
+        .pricing-group-note {
+          padding: 14px 18px 16px;
           font-size: 0.8125rem;
         }
 
@@ -2908,7 +3407,7 @@
               >
                 <div class="about-character-tilt" id="aboutCharacterTilt">
                   <img
-                    src="/assets/aistudio/1100_3c40d5b8.png"
+                    src="/assets/aistudio/1100_e14ba600.png"
                     alt="Nhân vật 3D Nguyễn Thế Lĩnh cầm thẻ nhận diện"
                     class="about-character-img"
                     id="aboutCharacterImg"
@@ -3085,13 +3584,49 @@
               >
                 Key Visual
               </button>
+              <button
+                type="button"
+                class="filter-btn"
+                role="tab"
+                data-filter="bao-bi"
+                aria-selected="false"
+              >
+                Bao bì
+              </button>
             </div>
             <span class="gallery-count tabular" id="galleryCount" aria-live="polite"
-              >Hiển thị 47 / 47 dự án</span
+              >Hiển thị 30 / 61 dự án</span
             >
           </div>
 
           <div class="bento-grid" id="galleryGrid" data-testid="portfolio-gallery"></div>
+
+          <div class="gallery-more-wrap" id="galleryMoreWrap" hidden>
+            <button
+              type="button"
+              class="gallery-more-btn"
+              id="galleryMoreBtn"
+              aria-expanded="false"
+              aria-controls="galleryGrid"
+            >
+              <span class="gallery-more-label" id="galleryMoreLabel">Xem thêm</span>
+              <span class="gallery-more-count tabular" id="galleryMoreCount"></span>
+              <svg
+                class="gallery-more-icon"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -4451,6 +4986,150 @@
             impactMetric: 'Bộ ảnh listing đồng bộ và giàu thông tin công năng giúp tăng độ tin cậy và tỷ lệ chuyển đổi trên sàn TMĐT',
             deliverables: 'Ảnh bìa sản phẩm, Bộ ảnh infographic công năng & Không gian sử dụng E-Com',
           },
+          {
+            id: 'bao-bi-bot-ve-sinh-da-nang-revio',
+            title: 'Bọt vệ sinh đa năng REVIO',
+            note: 'Bọt vệ sinh đa năng REVIO',
+            aspect: '3382 / 1970',
+            autoAspect: true,
+            client: 'REVIO',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Bao bì & Tem nhãn Sản phẩm',
+            imageSrc: '/assets/aistudio/bo_t-ve__-sinh-_a-na_ng_79ae8f9d.jpg',
+            imageAlt: 'Thiết kế bao bì và mockup chai Bọt vệ sinh đa năng REVIO Foam Cleaner 300ml',
+            description:
+              'Thiết kế nhãn bao bì và mockup bình xịt bọt nano vệ sinh đa năng REVIO Foam Cleaner 300ml chuyên dụng cho giày thể thao, túi xách, áo da và nội thất da ô tô với bố cục hiện đại tông xanh navy – trắng sạch tinh tế.',
+            impactMetric: 'Hệ thống thông tin thành phần, hướng dẫn sử dụng và nhận diện mặt trước rõ ràng chuẩn quy cách in ấn',
+            deliverables: 'Layout tem nhãn hoàn chỉnh & Mockup chai xịt 3D',
+          },
+          {
+            id: 'bao-bi-nuoc-giat-xa-alola',
+            title: 'Nước giặt xả cao cấp Alola',
+            note: 'Nước giặt xả cao cấp Alola',
+            aspect: '1787 / 2072',
+            autoAspect: true,
+            client: 'Alola',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Bao bì Túi vòi FMCG',
+            imageSrc: '/assets/aistudio/1234_41dec843.jpg',
+            imageAlt: 'Thiết kế bao bì túi vòi 3,6L và mockup Nước Giặt Xả Cao Cấp Alola Hương Nắng Sớm & Hương Nước Hoa',
+            description:
+              'Thiết kế bao bì túi vòi 3,6L và mockup hoàn thiện cho dòng Nước Giặt Xả Cao Cấp Alola gồm hai phiên bản Hương Nắng Sớm (Siêu Sạch x10) và Hương Nước Hoa (Lưu Hương 72H), nổi bật với dải lụa mềm mại và màu sắc phân biệt mùi hương trực quan.',
+            impactMetric: 'Tăng khả năng nhận diện thương hiệu trên kệ siêu thị và đồng bộ hóa dòng sản phẩm đa hương',
+            deliverables: 'Thiết kế mặt túi 2 mùi hương & Mockup túi vòi 3,6L',
+          },
+          {
+            id: 'bao-bi-chai-tay-da-nang-super-clean',
+            title: 'Chai tẩy đa năng Super Clean',
+            note: 'Chai tẩy đa năng Super Clean',
+            aspect: '2084 / 2084',
+            autoAspect: true,
+            client: 'Super Clean',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Tem dán & Bao bì Gia dụng',
+            imageSrc: '/assets/aistudio/chai-sa_ch-_a-na_ng_2e406605.jpg',
+            imageAlt: 'Thiết kế tem dán hai mặt và mockup Chai tẩy đa năng Super Clean 500ml Hương Chanh Dịu Nhẹ',
+            description:
+              'Thiết kế tem dán mặt trước – mặt sau và mockup chai xịt tẩy đa năng Super Clean 500ml Hương Chanh Dịu Nhẹ với bảng màu xanh chanh tươi mát, bộ icon hướng dẫn sử dụng 4 bước trực quan và đầy đủ thông tin chuẩn xuất xưởng.',
+            impactMetric: 'Truyền tải nhanh công năng diệt khuẩn – đánh tan vết bẩn ngay từ cái nhìn đầu tiên',
+            deliverables: 'Tem dán mặt trước – mặt sau & Mockup chai xịt 500ml',
+          },
+          {
+            id: 'bao-bi-khu-mui-tu-lanh-forlove',
+            title: 'Tem lọ khử mùi tủ lạnh Forlove',
+            note: 'Tem lọ khử mùi tủ lạnh Forlove',
+            aspect: '1667 / 1776',
+            autoAspect: true,
+            client: 'Forlove',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Tem nhãn & Bao bì Sản phẩm',
+            imageSrc: '/assets/aistudio/khu__i-mu_i-tu_-la_nh_eebc2028.jpg',
+            imageAlt: 'Thiết kế tem nhãn và mockup hộp khử mùi tủ lạnh Forlove hương cam 160g khử mùi 70 ngày',
+            description:
+              'Thiết kế tem nhãn hai mặt và mockup hộp khử mùi tủ lạnh Forlove 160g hương cam tươi mát (hiệu quả đến 70 ngày) với hình ảnh thực phẩm sống động, tông cam rực rỡ và hệ thống thông tin song ngữ Việt – Nhật rõ ràng.',
+            impactMetric: 'Nhấn mạnh công dụng giữ thực phẩm tươi mới cùng diện mạo bắt mắt trên kệ hàng và sàn TMĐT',
+            deliverables: 'Tem nhãn mặt trước – mặt sau & Mockup hộp sản phẩm',
+          },
+          {
+            id: 'bao-bi-nen-thom-hoa-sen-light-life',
+            title: 'Bao bì Nến thơm hoa sen Light Life',
+            note: 'Bao bì Nến thơm hoa sen Light Life',
+            aspect: '1534 / 2586',
+            autoAspect: true,
+            client: 'Light Life',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Hộp giấy & Bao bì Quà tặng',
+            imageSrc: '/assets/aistudio/ne__n_878111d5.jpg',
+            imageAlt: 'Thiết kế khuôn bế hộp giấy, tem nắp – đáy hũ và mockup Nến Thơm Hoa Khô Hoa Sen Light Life',
+            description:
+              'Thiết kế khuôn bế hộp giấy, tem nắp 83x83mm, tem đáy 114x114mm và mockup hoàn thiện cho dòng Nến Thơm Hoa Khô Hoa Sen Light Life 78g với minh họa hoa sen hồng và thiếu nữ áo dài dịu dàng trên nền xanh ngọc.',
+            impactMetric: 'Nâng tầm giá trị quà tặng với cấu trúc hộp và hũ nến đồng bộ, tinh xảo từng chi tiết',
+            deliverables: 'Khuôn bế hộp giấy, Tem nắp – đáy hũ nến & Mockup 3D',
+          },
+          {
+            id: 'bao-bi-nuoc-rua-chen-super-clean',
+            title: 'Tem nước rửa chén Super Clean',
+            note: 'Tem nước rửa chén Super Clean',
+            aspect: '1667 / 2027',
+            autoAspect: true,
+            client: 'Super Clean',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Tem nhãn Gia dụng',
+            imageSrc: '/assets/aistudio/nu_o__c-ru__a-che_n_25989a78.jpg',
+            imageAlt: 'Thiết kế tem dán hai phiên bản Hương Chanh – Hương Gạo và mockup Nước rửa chén Super Clean 750ml',
+            description:
+              'Thiết kế tem dán hai phiên bản Hương Chanh & Hương Gạo và mockup chai nước rửa chén Super Clean 750ml phong cách minh họa gia đình gần gũi, nổi bật ưu điểm Organic bay dầu mỡ, sạch mùi tanh và tiết kiệm x2 thời gian.',
+            impactMetric: 'Hệ thống phân biệt hương vị rõ ràng, tối ưu thị giác cho sản phẩm tiêu dùng hằng ngày',
+            deliverables: 'Bộ tem trước – sau 2 mùi hương & Mockup chai 750ml',
+          },
+          {
+            id: 'bao-bi-sap-thom-treo-phong-forlove',
+            title: 'Bao bì Sáp thơm treo phòng Forlove',
+            note: 'Bao bì Sáp thơm treo phòng Forlove',
+            aspect: '1667 / 2956',
+            autoAspect: true,
+            client: 'Forlove',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Thẻ bao bì & Quà tặng',
+            imageSrc: '/assets/aistudio/Sa_p-tho_m-treo-pho_ng_036c9acb.jpg',
+            imageAlt: 'Thiết kế thẻ bao bì mặt trước – mặt sau 7x10cm và mockup Sáp thơm treo phòng Forlove Vani & Hoa Hồng',
+            description:
+              'Thiết kế thẻ thiệp mặt trước – mặt sau kích thước 7x10cm và mockup túi nơ cho dòng Sáp thơm treo phòng hoa khô Forlove phiên bản Vani & Hoa Hồng với minh họa bướm và hoa mềm mại, giàu tính quà tặng.',
+            impactMetric: 'Tạo trải nghiệm mở hộp tinh tế, kết hợp tiện ích ghi lời chúc ngay trên mặt trước thẻ sản phẩm',
+            deliverables: 'Thiết kế thẻ 2 mặt cho 2 mùi hương & Mockup túi quà hoàn thiện',
+          },
+          {
+            id: 'bao-bi-tui-zip-vien-sach-bon-cau-super-clean',
+            title: 'Túi zip Viên sạch bồn cầu Super Clean',
+            note: 'Túi zip Viên sạch bồn cầu Super Clean',
+            aspect: '1667 / 3055',
+            autoAspect: true,
+            client: 'Super Clean',
+            year: '2026',
+            category: 'bao-bi',
+            categoryLabel: 'Bao bì',
+            serviceName: 'Thiết kế Khuôn bế & Bao bì Túi Zip',
+            imageSrc: '/assets/aistudio/tu_i-zip_570cdbfb.jpg',
+            imageAlt: 'Thiết kế khuôn bế túi zip 12 viên (600g) Hoa Đào & Hoa Hồng và mockup Viên sạch bồn cầu Super Clean',
+            description:
+              'Thiết kế khuôn bế túi zip 12 viên (600g) chuẩn kích thước kỹ thuật (185x220mm) cho hai phiên bản Hoa Đào & Hoa Hồng cùng mockup hoàn thiện dòng Viên Sạch Bồn Cầu Super Clean sạch thơm 20 ngày/viên, 4200 lần xả.',
+            impactMetric: 'Bản vẽ kỹ thuật chuẩn in ấn kết hợp bố cục thông tin công năng dễ đọc và nổi bật trên kệ hàng',
+            deliverables: 'File khuôn bế túi zip 2 phiên bản & Mockup trước – sau hoàn thiện',
+          },
         ];
 
         const SERVICES = [
@@ -4513,7 +5192,7 @@
         const PRICING_TABS = [
           {
             id: 'logo',
-            label: 'Gói thiết kế Logo',
+            label: 'Logo',
             type: 'tiers',
             tiers: [
               {
@@ -4580,16 +5259,34 @@
           {
             id: 'social-media',
             label: 'Social Media',
-            type: 'table',
-            rows: [
-              { item: 'Social Banner', unit: 'Sản phẩm', price: '500K' },
-              { item: 'Social Banner', unit: 'Sản phẩm', price: '700K' },
-              { item: 'Short video', unit: 'Sản phẩm', price: '350K - 800K' },
-              { item: 'Motion graphic', unit: 'Sản phẩm', price: '650K' },
-              { item: 'Social Campaign', unit: 'Sản phẩm', price: '250K' },
+            type: 'grouped-tables',
+            groups: [
+              {
+                eyebrow: 'Bảng giá',
+                title: 'Thiết kế lẻ',
+                accent: false,
+                rows: [
+                  {
+                    item: 'Poster Facebook',
+                    note: '(tùy yêu cầu và lĩnh vực)',
+                    price: '300K - 600K',
+                  },
+                  { item: 'Standee rộng', price: '500K' },
+                  { item: 'Băng zôn', price: '400K' },
+                  { item: 'Banner Web', price: '300K' },
+                ],
+              },
+              {
+                eyebrow: 'Bảng giá',
+                title: 'Thiết kế theo tháng',
+                accent: true,
+                rows: [
+                  { item: 'Gói 15 hình ảnh', price: '4.000K' },
+                  { item: 'Gói 30 hình ảnh', price: '6.500K' },
+                ],
+                note: 'Các gói không phụ thuộc vào lĩnh vực thiết kế, khách hàng cung cấp nguyên liệu thiết kế (ảnh sản phẩm, ảnh nhân viên, mẫu và người mẫu nếu có)',
+              },
             ],
-            footnote:
-              'Đơn giá theo từng sản phẩm. Phí sửa tính theo mỗi lần chỉnh sửa ngoài phạm vi.',
           },
           {
             id: 'key-visual',
@@ -4603,6 +5300,59 @@
             ],
             footnote:
               'Đơn giá theo từng sản phẩm. Phí sửa tính theo mỗi lần chỉnh sửa ngoài phạm vi.',
+          },
+          {
+            id: 'ho-so-nang-luc',
+            label: 'Profile',
+            type: 'tiers',
+            footnote: 'Giá trên chưa bao gồm phí VAT',
+            tiers: [
+              {
+                name: 'Cơ bản',
+                price: '189K',
+                unit: '/ trang',
+                featured: false,
+                features: [
+                  'Thiết kế theo layout cơ bản',
+                  'Dàn trang xử lý nội dung và hình ảnh',
+                  'Chỉnh sửa: 05 lần (từ lần thứ 6 tính phí 100K/ lần chỉnh sửa)',
+                  'Tặng Profile bản cứng: Không',
+                  'Thời gian thực hiện 03 ngày',
+                  'Bàn giao các định dạng JPG, PNG, PDF và file thiết kế AI chuyên nghiệp',
+                ],
+              },
+              {
+                name: 'Chuyên nghiệp',
+                price: '289K',
+                unit: '/ trang',
+                badge: 'Phổ biến',
+                variant: 'jade',
+                featured: false,
+                features: [
+                  'Thiết kế theo layout chuyên nghiệp',
+                  'Dàn trang xử lý nội dung và hình ảnh',
+                  'Chỉnh sửa: Không giới hạn (Chỉnh sửa trên demo đã dựng)',
+                  { text: 'Tặng Profile bản cứng: 01 Bản', highlight: true },
+                  'Thời gian thực hiện 05 ngày',
+                  'Bàn giao các định dạng JPG, PNG, PDF và file thiết kế AI chuyên nghiệp',
+                ],
+              },
+              {
+                name: 'Độc quyền',
+                price: '499K',
+                unit: '/ trang',
+                variant: 'enterprise',
+                featured: true,
+                features: [
+                  'Thiết kế theo layout độc quyền',
+                  'Dàn trang xử lý nội dung và hình ảnh',
+                  'Chỉnh sửa: 05 lần (có thể thay đổi demo hoàn toàn mới)',
+                  { text: 'Tặng Profile bản cứng: 02 bản', highlight: true },
+                  'Thời gian thực hiện 6–8 ngày',
+                  'Bàn giao các định dạng JPG, PNG, PDF và file thiết kế AI chuyên nghiệp',
+                ],
+              },
+            ],
           },
         ];
 
@@ -5137,14 +5887,29 @@
         /* ================================================================
            3. GALLERY FILTERING & LIGHTBOX STATE
         ================================================================ */
+        const ALL_TAB_VISIBLE_ROWS = 6;
         let activeCategory = 'all';
+        let isAllExpanded = false;
+        const shuffledByCategory = {};
         let visibleProjects = PROJECTS.slice();
         let activeLightboxIndex = -1;
         let lastFocusedTrigger = null;
 
         const galleryGrid = document.getElementById('galleryGrid');
         const galleryCount = document.getElementById('galleryCount');
+        const galleryMoreWrap = document.getElementById('galleryMoreWrap');
+        const galleryMoreBtn = document.getElementById('galleryMoreBtn');
+        const galleryMoreLabel = document.getElementById('galleryMoreLabel');
+        const galleryMoreCount = document.getElementById('galleryMoreCount');
         const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+
+        function getAllTabColumnCount() {
+          if (window.innerWidth <= 820) return 2;
+          if (window.innerWidth <= 1080) return 3;
+          return 5;
+        }
+
+        let lastAllColCount = getAllTabColumnCount();
 
         function escapeHtml(str) {
           return String(str || '')
@@ -5155,9 +5920,30 @@
             .replace(/'/g, '&#39;');
         }
 
+        function shuffleProjects(list) {
+          const arr = list.slice();
+          for (let i = arr.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+          }
+          return arr;
+        }
+
+        function getShuffledProjects(category, reshuffle = false) {
+          if (reshuffle || !shuffledByCategory[category]) {
+            const source =
+              category === 'all'
+                ? PROJECTS
+                : PROJECTS.filter((p) => p.category === category);
+            shuffledByCategory[category] = shuffleProjects(source);
+          }
+          return shuffledByCategory[category];
+        }
+
         function filterProjects(projects, category) {
-          if (category === 'all') return projects;
-          return projects.filter((p) => p.category === category);
+          return getShuffledProjects(category, false);
         }
 
         function getAdjacentIndex(current, total, dir) {
@@ -5165,58 +5951,128 @@
           return (current + dir + total) % total;
         }
 
+        function getGalleryColumnCount(itemCount) {
+          if (window.innerWidth <= 820) return 2;
+          const isCompact = itemCount <= 3 || itemCount === 6;
+          const isFour = itemCount === 4 || itemCount === 8;
+          if (window.innerWidth <= 1080) {
+            return isFour ? 2 : 3;
+          }
+          if (isCompact) return 3;
+          if (isFour) return 4;
+          return 5;
+        }
+
+        function getEstimatedCardHeightRatio(project) {
+          if (project && typeof project.aspect === 'string' && project.aspect.includes('/')) {
+            const parts = project.aspect.split('/').map((v) => parseFloat(v.trim()));
+            if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
+              return parts[1] / parts[0] + 0.14;
+            }
+          }
+          return 1.25;
+        }
+
         function renderGallery() {
-          visibleProjects = filterProjects(PROJECTS, activeCategory);
-          galleryCount.textContent = `Hiển thị ${visibleProjects.length} / ${PROJECTS.length} dự án`;
+          const filteredProjects = filterProjects(PROJECTS, activeCategory);
+          const allInitialLimit = getAllTabColumnCount() * ALL_TAB_VISIBLE_ROWS;
+          const canToggleMore =
+            activeCategory === 'all' && filteredProjects.length > allInitialLimit;
+          const shouldTruncate = canToggleMore && !isAllExpanded;
+          const displayedProjects = shouldTruncate
+            ? filteredProjects.slice(0, allInitialLimit)
+            : filteredProjects;
+
+          visibleProjects = filteredProjects;
+          galleryCount.textContent = `Hiển thị ${displayedProjects.length} / ${PROJECTS.length} dự án`;
+
+          if (galleryMoreWrap && galleryMoreBtn && galleryMoreLabel && galleryMoreCount) {
+            if (canToggleMore) {
+              const hiddenCount = filteredProjects.length - allInitialLimit;
+              galleryMoreWrap.hidden = false;
+              galleryMoreBtn.setAttribute('aria-expanded', isAllExpanded ? 'true' : 'false');
+              galleryMoreLabel.textContent = isAllExpanded ? 'Thu gọn' : 'Xem thêm';
+              galleryMoreCount.textContent = isAllExpanded ? '' : `+${hiddenCount} ảnh`;
+              galleryMoreCount.hidden = isAllExpanded;
+            } else {
+              galleryMoreWrap.hidden = true;
+            }
+          }
+
           galleryGrid.classList.toggle(
             'is-compact-cols',
-            visibleProjects.length <= 3 || visibleProjects.length === 6
+            displayedProjects.length <= 3 || displayedProjects.length === 6
           );
-          galleryGrid.classList.toggle('is-four-cols', visibleProjects.length === 4);
-          galleryGrid.classList.toggle('is-five-cols', visibleProjects.length === 5);
+          galleryGrid.classList.toggle(
+            'is-four-cols',
+            displayedProjects.length === 4 || displayedProjects.length === 8
+          );
+          galleryGrid.classList.toggle('is-five-cols', displayedProjects.length === 5);
 
-          galleryGrid.innerHTML = visibleProjects
-            .map((project, index) => {
-              const isNatural = Boolean(project.autoAspect || !project.aspect);
-              const visualStyle =
-                project.aspect && project.aspect !== 'auto'
-                  ? ` style="aspect-ratio: ${escapeHtml(project.aspect)}"`
-                  : '';
-              const visualClass = isNatural
-                ? 'project-visual is-natural-ratio'
-                : 'project-visual';
-              const safeTitle = escapeHtml(project.title);
-              const safeNote = escapeHtml(project.note || project.title);
-              const safeAlt = escapeHtml(project.imageAlt || project.title);
-              const mediaHtml = project.artworkSvg
-                ? project.artworkSvg
-                : `<img
-                    src="${project.imageSrc}"
-                    alt="${safeAlt}"
-                    data-auto-ratio="${isNatural ? 'true' : 'false'}"
-                    loading="lazy"
-                    decoding="async"
-                  />`;
+          if (displayedProjects.length === 0) {
+            galleryGrid.innerHTML = `<div class="gallery-empty">Chưa có dự án nào trong mục này — sẽ sớm được cập nhật.</div>`;
+            return;
+          }
 
-              return `
-                <article class="project-card">
-                  <button
-                    type="button"
-                    class="project-trigger"
-                    data-project-index="${index}"
-                    aria-label="Xem chi tiết dự án ${safeTitle}"
-                  >
-                    <div class="${visualClass}"${visualStyle}>
-                      <div class="project-artwork">
-                        ${mediaHtml}
-                      </div>
+          const colCount = getGalleryColumnCount(displayedProjects.length);
+          const columns = Array.from({ length: colCount }, () => []);
+          const colHeights = Array.from({ length: colCount }, () => 0);
+
+          displayedProjects.forEach((project, index) => {
+            let shortestCol = 0;
+            for (let c = 1; c < colCount; c += 1) {
+              if (colHeights[c] < colHeights[shortestCol]) {
+                shortestCol = c;
+              }
+            }
+            columns[shortestCol].push({ project, index });
+            colHeights[shortestCol] += getEstimatedCardHeightRatio(project);
+          });
+
+          const renderCardHtml = ({ project, index }) => {
+            const isNatural = Boolean(project.autoAspect || !project.aspect);
+            const visualStyle =
+              project.aspect && project.aspect !== 'auto'
+                ? ` style="aspect-ratio: ${escapeHtml(project.aspect)}"`
+                : '';
+            const visualClass = isNatural
+              ? 'project-visual is-natural-ratio'
+              : 'project-visual';
+            const safeTitle = escapeHtml(project.title);
+            const safeNote = escapeHtml(project.note || project.title);
+            const safeAlt = escapeHtml(project.imageAlt || project.title);
+            const mediaHtml = project.artworkSvg
+              ? project.artworkSvg
+              : `<img
+                  src="${project.imageSrc}"
+                  alt="${safeAlt}"
+                  data-auto-ratio="${isNatural ? 'true' : 'false'}"
+                  loading="lazy"
+                  decoding="async"
+                />`;
+
+            return `
+              <article class="project-card">
+                <button
+                  type="button"
+                  class="project-trigger"
+                  data-project-index="${index}"
+                  aria-label="Xem chi tiết dự án ${safeTitle}"
+                >
+                  <div class="${visualClass}"${visualStyle}>
+                    <div class="project-artwork">
+                      ${mediaHtml}
                     </div>
-                    <div class="project-caption">
-                      <span class="project-note">${safeNote}</span>
-                    </div>
-                  </button>
-                </article>`;
-            })
+                  </div>
+                  <div class="project-caption">
+                    <span class="project-note">${safeNote}</span>
+                  </div>
+                </button>
+              </article>`;
+          };
+
+          galleryGrid.innerHTML = columns
+            .map((colItems) => `<div class="bento-col">${colItems.map(renderCardHtml).join('')}</div>`)
             .join('');
 
           galleryGrid.querySelectorAll('img[data-auto-ratio="true"]').forEach((img) => {
@@ -5243,11 +6099,32 @@
           });
         }
 
+        if (galleryMoreBtn) {
+          galleryMoreBtn.addEventListener('click', () => {
+            isAllExpanded = !isAllExpanded;
+            renderGallery();
+            if (!isAllExpanded) {
+              const gallerySection = document.getElementById('thu-vien');
+              if (gallerySection) {
+                gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          });
+        }
 
+        window.addEventListener('resize', () => {
+          const nextColCount = getAllTabColumnCount();
+          if (nextColCount !== lastAllColCount) {
+            lastAllColCount = nextColCount;
+            renderGallery();
+          }
+        });
 
         filterButtons.forEach((btn) => {
           btn.addEventListener('click', () => {
             activeCategory = btn.getAttribute('data-filter') || 'all';
+            isAllExpanded = false;
+            getShuffledProjects(activeCategory, true);
             filterButtons.forEach((b) =>
               b.setAttribute('aria-selected', b === btn ? 'true' : 'false')
             );
@@ -6086,31 +6963,90 @@
           const activeTab = PRICING_TABS.find((t) => t.id === activePricingId) || PRICING_TABS[0];
 
           if (activeTab.type === 'tiers') {
+            const gridMod = activeTab.columns === 4 ? ' pricing-tier-grid--4' : '';
             pricingPanelEl.innerHTML = `
-              <div class="pricing-tier-grid">
+              <div class="pricing-tier-grid${gridMod}">
                 ${activeTab.tiers
-                  .map(
-                    (tier) => `
-                  <article class="pricing-tier-card${tier.featured ? ' is-featured' : ''}">
+                  .map((tier) => {
+                    const cardClasses = [
+                      'pricing-tier-card',
+                      tier.featured ? 'is-featured' : '',
+                      tier.variant === 'jade' ? 'is-jade' : '',
+                      tier.variant === 'enterprise' ? 'is-enterprise' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ');
+                    return `
+                  <article class="${cardClasses}">
                     <div>
                       <div class="pricing-tier-top">
                         <span class="pricing-tier-name">${tier.name}</span>
                         ${tier.badge ? `<span class="pricing-badge">${tier.badge}</span>` : ''}
                       </div>
-                      <p class="pricing-tier-price tabular">${tier.price}</p>
+                      <p class="pricing-tier-price tabular">
+                        <span>${tier.price}</span>
+                        ${tier.unit ? `<span class="pricing-tier-unit">${tier.unit}</span>` : ''}
+                      </p>
                       <ul class="pricing-feature-list">
                         ${tier.features
-                          .map(
-                            (feat) => `
-                          <li class="pricing-feature-item">
+                          .map((feat) => {
+                            const isObj = typeof feat === 'object' && feat !== null;
+                            const label = isObj ? feat.text : feat;
+                            const hl = isObj && feat.highlight ? ' is-highlight' : '';
+                            return `
+                          <li class="pricing-feature-item${hl}">
                             <span class="pricing-check" aria-hidden="true">${checkIconSvg}</span>
-                            <span>${feat}</span>
-                          </li>`
-                          )
+                            <span>${label}</span>
+                          </li>`;
+                          })
                           .join('')}
                       </ul>
                     </div>
                     <a href="#lien-he" class="pricing-cta">Chọn gói</a>
+                  </article>`;
+                  })
+                  .join('')}
+              </div>
+              ${
+                activeTab.footnote
+                  ? `<p class="pricing-footnote">
+                      <span class="pricing-footnote-star" aria-hidden="true">*</span>
+                      <span>${activeTab.footnote}</span>
+                    </p>`
+                  : ''
+              }`;
+          } else if (activeTab.type === 'grouped-tables') {
+            pricingPanelEl.innerHTML = `
+              <div class="pricing-groups-grid">
+                ${activeTab.groups
+                  .map(
+                    (group) => `
+                  <article class="pricing-group-card${group.accent ? ' is-accent' : ''}">
+                    <div class="pricing-group-header">
+                      ${group.eyebrow ? `<span class="pricing-group-eyebrow">${group.eyebrow}</span>` : ''}
+                      <h3 class="pricing-group-title">${group.title}</h3>
+                    </div>
+                    <div class="pricing-group-head" role="row">
+                      <span>#</span>
+                      <span>Hạng mục</span>
+                      <span>Giá</span>
+                    </div>
+                    <div class="pricing-group-rows">
+                      ${group.rows
+                        .map(
+                          (row, idx) => `
+                        <div class="pricing-group-row" role="row">
+                          <span class="pricing-group-index tabular">${idx + 1}.</span>
+                          <div class="pricing-group-item-wrap">
+                            <span class="pricing-table-item">${row.item}</span>
+                            ${row.note ? `<span class="pricing-group-sub">${row.note}</span>` : ''}
+                          </div>
+                          <span class="pricing-table-price tabular">${row.price}</span>
+                        </div>`
+                        )
+                        .join('')}
+                    </div>
+                    ${group.note ? `<p class="pricing-group-note">${group.note}</p>` : ''}
                   </article>`
                   )
                   .join('')}
@@ -6445,6 +7381,7 @@
         initHeroBlueprint();
       })();
     </script>
+    <script type="module" src="/src/heroPortfolioLiquid.ts"></script>
     <script type="module" src="/src/aboutCharacter3D.ts"></script>
   </body>
 </html>
