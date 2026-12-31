@@ -423,8 +423,13 @@ function initAboutCharacter3D(): void {
     return;
   }
 
+  const isCompactDevice = () =>
+    window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  const getTargetDpr = () =>
+    isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isCompactDevice() ? 1.25 : 2);
+
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(getTargetDpr());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -846,7 +851,7 @@ function initAboutCharacter3D(): void {
   }
 
   function tick(): void {
-    if (isDisposed || !isLoopRunning || !isVisible) {
+    if (isDisposed || !isLoopRunning || !isVisible || document.hidden) {
       isLoopRunning = false;
       return;
     }
@@ -878,7 +883,7 @@ function initAboutCharacter3D(): void {
   }
 
   function ensureRunning(): void {
-    if (isDisposed || !isVisible || isLoopRunning) return;
+    if (isDisposed || !isVisible || document.hidden || isLoopRunning) return;
     isLoopRunning = true;
     lastTime = performance.now();
     afterDraw(tick);
@@ -891,6 +896,7 @@ function initAboutCharacter3D(): void {
     mount.style.height = `${height}px`;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(getTargetDpr());
     renderer.setSize(width, height, false);
     renderFrame();
   }
@@ -993,6 +999,16 @@ function initAboutCharacter3D(): void {
       : null;
   intersectionObserver?.observe(stage);
 
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      cancelScheduled();
+      isLoopRunning = false;
+    } else if (isVisible && controller.needsContinuousLoop()) {
+      ensureRunning();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   // Activate stage
   stage.classList.add('is-webgl-ready');
   resize();
@@ -1007,6 +1023,7 @@ function initAboutCharacter3D(): void {
     cancelScheduled();
     resizeObserver?.disconnect();
     intersectionObserver?.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointerup', onPointerUp);
     mount.removeEventListener('pointermove', onPointerMove);

@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildBriefMailtoUrl,
   buildBriefPrefill,
   buildMultiItemBriefPrefill,
   buildProjectShareUrl,
   calculateQuoteSummary,
+  computeSwipePreviewOffset,
   formatBriefForShare,
   formatVndK,
   getRelatedProjects,
@@ -14,6 +17,7 @@ import {
   normalizeVietnameseText,
   parsePriceRangeK,
   parseProjectIdFromUrl,
+  resolveSwipeDirection,
   searchAndFilterProjects,
   stepZoomLevel,
   toggleQuoteItem,
@@ -22,6 +26,7 @@ import {
   type QuoteItem,
 } from './portfolioEnhancements';
 import { resolveInitialLocale, UI_COPY } from './i18n';
+import { getLocalizedProject, PROJECT_TRANSLATIONS_EN } from './projectTranslations';
 
 const SAMPLE_PROJECTS: PortfolioProjectSummary[] = [
   {
@@ -235,5 +240,84 @@ test('bilingual i18n dictionary resolves locale cleanly and keeps VI/EN tab pari
   assert.equal(UI_COPY.vi.pricing.tabs.length, UI_COPY.en.pricing.tabs.length);
   assert.equal(UI_COPY.vi.services.list.length, UI_COPY.en.services.list.length);
   assert.equal(UI_COPY.vi.process.steps.length, UI_COPY.en.process.steps.length);
+  assert.ok(UI_COPY.vi.lightbox.swipeHint.length > 0);
+  assert.ok(UI_COPY.en.lightbox.swipeHint.length > 0);
 });
+
+test('resolveSwipeDirection handles horizontal swipes, fast flicks, vertical scroll, and zoomed pan guard', () => {
+  assert.equal(
+    resolveSwipeDirection({ deltaX: -80, deltaY: 12, durationMs: 280, zoom: 1 }),
+    'next'
+  );
+  assert.equal(
+    resolveSwipeDirection({ deltaX: 74, deltaY: -10, durationMs: 300, zoom: 1 }),
+    'prev'
+  );
+  // Fast flick above 28px triggers swipe
+  assert.equal(
+    resolveSwipeDirection({ deltaX: -36, deltaY: 4, durationMs: 60, zoom: 1 }),
+    'next'
+  );
+  // Short slow drag does not navigate
+  assert.equal(
+    resolveSwipeDirection({ deltaX: -24, deltaY: 2, durationMs: 400, zoom: 1 }),
+    null
+  );
+  // Vertical-dominant scroll does not trigger horizontal swipe
+  assert.equal(
+    resolveSwipeDirection({ deltaX: -60, deltaY: 75, durationMs: 200, zoom: 1 }),
+    null
+  );
+  // Zoomed state reserves drag for 2D panning
+  assert.equal(
+    resolveSwipeDirection({ deltaX: -120, deltaY: 5, durationMs: 180, zoom: 1.5 }),
+    null
+  );
+});
+
+test('computeSwipePreviewOffset smoothly damps and clamps drag distance', () => {
+  assert.equal(computeSwipePreviewOffset(0), 0);
+  assert.ok(computeSwipePreviewOffset(40, 72) > 0 && computeSwipePreviewOffset(40, 72) < 40);
+  assert.ok(computeSwipePreviewOffset(-500, 72) >= -72 && computeSwipePreviewOffset(-500, 72) < -65);
+  assert.ok(computeSwipePreviewOffset(500, 72) <= 72 && computeSwipePreviewOffset(500, 72) > 65);
+});
+
+test('getLocalizedProject translates all 61 portfolio projects in index.html to English with 100% ID parity', () => {
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const projectsBlockMatch = indexHtml.match(/const PROJECTS = \[([\s\S]*?)\n\s*\];/);
+  assert.ok(projectsBlockMatch, 'PROJECTS array should exist in index.html');
+
+  const projectIds = Array.from(projectsBlockMatch[1].matchAll(/id:\s*'([^']+)'/g)).map(
+    (m) => m[1]
+  );
+  assert.equal(projectIds.length, 61, 'Expected 61 portfolio projects in index.html');
+
+  for (const id of projectIds) {
+    const entry = PROJECT_TRANSLATIONS_EN[id];
+    assert.ok(entry, `Missing English translation for project id: ${id}`);
+    assert.ok(entry.title.trim().length > 0, `Empty EN title for ${id}`);
+    assert.ok(entry.description.trim().length > 20, `Short/empty EN description for ${id}`);
+    assert.ok(entry.deliverables.trim().length > 4, `Empty EN deliverables for ${id}`);
+    assert.ok(entry.impactMetric.trim().length > 4, `Empty EN impactMetric for ${id}`);
+    assert.ok(entry.imageAlt.trim().length > 4, `Empty EN imageAlt for ${id}`);
+  }
+
+  const sampleVi = {
+    id: 'the-k-giac-mo-vn',
+    title: 'The K - Giấc Mơ VN',
+    note: 'The K - Giấc Mơ VN',
+    client: 'The K — Giấc Mơ Việt Nam',
+    description: 'Hệ thống nhận diện thương hiệu...',
+    impactMetric: 'Đồng bộ trọn bộ...',
+    deliverables: 'Logo chính/phụ...',
+    imageAlt: 'Bộ nhận diện...',
+  };
+  assert.equal(getLocalizedProject(sampleVi, 'vi').title, 'The K - Giấc Mơ VN');
+  assert.equal(getLocalizedProject(sampleVi, 'en').title, 'The K — Vietnam Dream');
+  assert.equal(
+    getLocalizedProject({ id: 'unknown-id', title: 'Custom' }, 'en').title,
+    'Custom'
+  );
+});
+
 

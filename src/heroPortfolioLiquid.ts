@@ -280,8 +280,13 @@ function initHeroPortfolioLiquid(): void {
     return;
   }
 
+  const isCompactDevice = () =>
+    window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  const getTargetDpr = () =>
+    isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isCompactDevice() ? 1.25 : 2);
+
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(getTargetDpr());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   monumentalEl.appendChild(canvas);
@@ -395,12 +400,15 @@ function initHeroPortfolioLiquid(): void {
     canvas.style.width = `${canvasCssW}px`;
     canvas.style.height = `${canvasCssH}px`;
 
+    renderer.setPixelRatio(getTargetDpr());
     renderer.setSize(canvasCssW, canvasCssH, false);
     uniforms.uAspect.value = canvasCssW / Math.max(1, canvasCssH);
 
     // High-res offscreen texture capped cleanly for crisp edges and GPU memory budget
-    const targetScale = isSoftwareGl ? 1.5 : Math.min(window.devicePixelRatio || 1, 2);
-    const maxTexW = isSoftwareGl ? 1920 : 2800;
+    const targetScale = isSoftwareGl
+      ? 1.5
+      : Math.min(window.devicePixelRatio || 1, isCompactDevice() ? 1.4 : 2);
+    const maxTexW = isSoftwareGl ? 1920 : isCompactDevice() ? 1600 : 2800;
     const texScale = Math.min(targetScale, maxTexW / Math.max(1, canvasCssW));
     const texW = Math.max(64, Math.round(canvasCssW * texScale));
     const texH = Math.max(32, Math.round(canvasCssH * texScale));
@@ -500,7 +508,7 @@ function initHeroPortfolioLiquid(): void {
   }
 
   function tick(): void {
-    if (!isRunning || !isVisible) {
+    if (!isRunning || !isVisible || document.hidden) {
       isRunning = false;
       debugState.running = false;
       return;
@@ -533,7 +541,7 @@ function initHeroPortfolioLiquid(): void {
   }
 
   function ensureRunning(): void {
-    if (!isVisible || isRunning) return;
+    if (!isVisible || document.hidden || isRunning) return;
     isRunning = true;
     debugState.running = true;
     lastFrameTime = performance.now();
@@ -683,12 +691,24 @@ function initHeroPortfolioLiquid(): void {
     });
   }
 
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      pacer.cancel();
+      isRunning = false;
+      debugState.running = false;
+    } else if (isVisible && !fluidField.isSettled()) {
+      ensureRunning();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   // Complete cleanup on unload
   const cleanup = () => {
     pacer.cancel();
     if (resizeTimer !== null) window.clearTimeout(resizeTimer);
     resizeObserver?.disconnect();
     intersectionObserver?.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('resize', scheduleRebake);
     wordmarkWrap.removeEventListener('pointerenter', handlePointerEnter);
     wordmarkWrap.removeEventListener('pointermove', handlePointerMove);

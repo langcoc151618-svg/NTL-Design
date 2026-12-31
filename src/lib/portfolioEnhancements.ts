@@ -460,3 +460,37 @@ export function stepZoomLevel(currentZoom: number, direction: 'in' | 'out' | 're
   }
   return ZOOM_STEPS[Math.max(0, baseIdx - 1)];
 }
+
+export type SwipeDirection = 'next' | 'prev' | null;
+
+export interface SwipeGestureInput {
+  deltaX: number;
+  deltaY: number;
+  durationMs: number;
+  zoom: number;
+  minDistancePx?: number;
+}
+
+export function resolveSwipeDirection(input: SwipeGestureInput): SwipeDirection {
+  const { deltaX, deltaY, durationMs, zoom, minDistancePx = 48 } = input;
+  if (zoom > 1.01) return null;
+
+  const absX = Math.abs(deltaX);
+  const absY = Math.abs(deltaY);
+  if (absX <= absY * 1.2) return null;
+
+  const velocity = absX / Math.max(durationMs, 1);
+  const isFastFlick = absX >= 28 && velocity >= 0.45 && durationMs <= 260;
+
+  if (absX < minDistancePx && !isFastFlick) return null;
+  return deltaX < 0 ? 'next' : 'prev';
+}
+
+export function computeSwipePreviewOffset(deltaX: number, maxOffset = 72): number {
+  if (!Number.isFinite(deltaX) || deltaX === 0) return 0;
+  const sign = deltaX < 0 ? -1 : 1;
+  const absX = Math.abs(deltaX);
+  const damped = maxOffset * (1 - Math.exp(-absX / (maxOffset * 1.4)));
+  return Math.round(sign * Math.min(maxOffset, damped));
+}
+
