@@ -430,8 +430,8 @@ function initAboutCharacter3D(): void {
   renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1.15, 0.1, 40);
-  camera.position.set(0, 0.04, 8.2);
+  const camera = new THREE.PerspectiveCamera(34, 1.05, 0.1, 40);
+  camera.position.set(0, 0.04, 9.42);
   camera.lookAt(0, 0, 0);
 
   // High-contrast liquid-chrome studio reflections matching Image 1
@@ -473,7 +473,7 @@ function initAboutCharacter3D(): void {
 
   // Grounded floor contact shadow
   const shadowTex = createContactShadowTexture();
-  const shadowGeom = new THREE.PlaneGeometry(3.2, 0.95);
+  const shadowGeom = new THREE.PlaneGeometry(4.2, 1.05);
   const shadowMat = new THREE.MeshBasicMaterial({
     map: shadowTex,
     transparent: true,
@@ -481,7 +481,7 @@ function initAboutCharacter3D(): void {
     depthWrite: false,
   });
   const contactShadowMesh = new THREE.Mesh(shadowGeom, shadowMat);
-  contactShadowMesh.position.set(0, -1.94, -0.15);
+  contactShadowMesh.position.set(0, -2.42, -0.15);
   rootGroup.add(contactShadowMesh);
   disposables.push(shadowTex, shadowGeom, shadowMat);
 
@@ -601,8 +601,8 @@ function initAboutCharacter3D(): void {
 
     // Preserve exact aspect ratio of each transparent PNG inside the orbital frame
     const aspect = slideAspects[index] || 1.0;
-    const maxW = 3.16;
-    const maxH = 2.96;
+    const maxW = 5.26;
+    const maxH = 4.91;
     let planeW = maxW;
     let planeH = planeW / aspect;
     if (planeH > maxH) {
@@ -887,7 +887,7 @@ function initAboutCharacter3D(): void {
   function resize(): void {
     const rect = stage!.getBoundingClientRect();
     const width = Math.max(260, Math.round(rect.width));
-    const height = Math.max(340, Math.round(Math.min(520, width * 0.84)));
+    const height = Math.max(380, Math.round(Math.min(585, width * 0.96)));
     mount.style.height = `${height}px`;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
