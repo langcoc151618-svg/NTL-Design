@@ -106,7 +106,12 @@ export interface LocaleDictionary {
     filterAria: string;
     filters: Record<string, string>;
     countTemplate: (shown: number, total: number) => string;
+    pageRangeTemplate: (start: number, end: number, total: number) => string;
     emptyState: string;
+    paginationAria: string;
+    prevPageAria: string;
+    nextPageAria: string;
+    pageAria: (page: number) => string;
     showMore: string;
     showLess: string;
     moreImagesSuffix: (count: number) => string;
@@ -308,7 +313,15 @@ export const UI_COPY: Record<Locale, LocaleDictionary> = {
         'bao-bi': 'Bao bì',
       },
       countTemplate: (shown, total) => `Hiển thị ${shown} / ${total} dự án`,
+      pageRangeTemplate: (start, end, total) =>
+        start === end
+          ? `Hiển thị ${start} / ${total} dự án`
+          : `Hiển thị ${start}–${end} / ${total} dự án`,
       emptyState: 'Chưa có dự án nào trong mục này — sẽ sớm được cập nhật.',
+      paginationAria: 'Phân trang thư viện dự án',
+      prevPageAria: 'Trang trước',
+      nextPageAria: 'Trang sau',
+      pageAria: (page) => `Trang ${page}`,
       showMore: 'Xem thêm',
       showLess: 'Thu gọn',
       moreImagesSuffix: (count) => `+${count} ảnh`,
@@ -357,7 +370,7 @@ export const UI_COPY: Record<Locale, LocaleDictionary> = {
     process: {
       index: '04 — Quy trình',
       titleLead: 'Làm việc ',
-      titleAccent: 'cùng chúng tôi',
+      titleAccent: 'cùng mình',
       groupAria: 'Các bước quy trình làm việc',
       steps: [
         {
@@ -771,7 +784,15 @@ export const UI_COPY: Record<Locale, LocaleDictionary> = {
         'bao-bi': 'Packaging',
       },
       countTemplate: (shown, total) => `Showing ${shown} / ${total} projects`,
+      pageRangeTemplate: (start, end, total) =>
+        start === end
+          ? `Showing ${start} / ${total} projects`
+          : `Showing ${start}–${end} / ${total} projects`,
       emptyState: 'No projects in this category yet — updates coming soon.',
+      paginationAria: 'Project gallery pagination',
+      prevPageAria: 'Previous page',
+      nextPageAria: 'Next page',
+      pageAria: (page) => `Page ${page}`,
       showMore: 'Load more',
       showLess: 'Show less',
       moreImagesSuffix: (count) => `+${count} more`,

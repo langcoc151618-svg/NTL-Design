@@ -460,3 +460,88 @@ export function stepZoomLevel(currentZoom: number, direction: 'in' | 'out' | 're
   }
   return ZOOM_STEPS[Math.max(0, baseIdx - 1)];
 }
+
+export const GALLERY_PAGE_SIZE = 30;
+
+export type PaginationToken = number | 'ellipsis';
+
+export interface PaginatedResult<T> {
+  items: T[];
+  currentPage: number;
+  totalPages: number;
+  startIndex: number;
+  endIndex: number;
+  totalItems: number;
+}
+
+export function paginateItems<T>(
+  items: readonly T[],
+  requestedPage: number,
+  pageSize = GALLERY_PAGE_SIZE
+): PaginatedResult<T> {
+  const safePageSize = Math.max(1, Math.floor(pageSize));
+  const totalItems = items.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / safePageSize));
+  const normalizedRequested = Number.isFinite(requestedPage) ? Math.floor(requestedPage) : 1;
+  const currentPage = Math.min(totalPages, Math.max(1, normalizedRequested));
+
+  if (totalItems === 0) {
+    return {
+      items: [],
+      currentPage: 1,
+      totalPages: 1,
+      startIndex: 0,
+      endIndex: 0,
+      totalItems: 0,
+    };
+  }
+
+  const startIndex = (currentPage - 1) * safePageSize;
+  const pageItems = items.slice(startIndex, startIndex + safePageSize);
+  const endIndex = startIndex + pageItems.length;
+
+  return {
+    items: pageItems,
+    currentPage,
+    totalPages,
+    startIndex,
+    endIndex,
+    totalItems,
+  };
+}
+
+export function getPaginationTokens(currentPage: number, totalPages: number): PaginationToken[] {
+  const safeTotal = Math.max(1, Math.floor(totalPages));
+  const safeCurrent = Math.min(safeTotal, Math.max(1, Math.floor(currentPage)));
+
+  if (safeTotal <= 5) {
+    return Array.from({ length: safeTotal }, (_, idx) => idx + 1);
+  }
+
+  if (safeCurrent === 1) {
+    return [1, 2, 'ellipsis', safeTotal];
+  }
+
+  if (safeCurrent === 2) {
+    return [1, 2, 3, 'ellipsis', safeTotal];
+  }
+
+  if (safeCurrent === 3) {
+    return [1, 2, 3, 4, 'ellipsis', safeTotal];
+  }
+
+  if (safeCurrent === safeTotal) {
+    return [1, 'ellipsis', safeTotal - 1, safeTotal];
+  }
+
+  if (safeCurrent === safeTotal - 1) {
+    return [1, 'ellipsis', safeTotal - 2, safeTotal - 1, safeTotal];
+  }
+
+  if (safeCurrent === safeTotal - 2) {
+    return [1, 'ellipsis', safeTotal - 3, safeTotal - 2, safeTotal - 1, safeTotal];
+  }
+
+  return [1, 'ellipsis', safeCurrent - 1, safeCurrent, safeCurrent + 1, 'ellipsis', safeTotal];
+}
+

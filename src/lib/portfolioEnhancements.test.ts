@@ -8,10 +8,13 @@ import {
   calculateQuoteSummary,
   formatBriefForShare,
   formatVndK,
+  GALLERY_PAGE_SIZE,
+  getPaginationTokens,
   getRelatedProjects,
   inferBudgetFromPrice,
   mapCategoryToService,
   normalizeVietnameseText,
+  paginateItems,
   parsePriceRangeK,
   parseProjectIdFromUrl,
   searchAndFilterProjects,
@@ -236,4 +239,53 @@ test('bilingual i18n dictionary resolves locale cleanly and keeps VI/EN tab pari
   assert.equal(UI_COPY.vi.services.list.length, UI_COPY.en.services.list.length);
   assert.equal(UI_COPY.vi.process.steps.length, UI_COPY.en.process.steps.length);
 });
+
+test('paginateItems slices fixed 30-item pages cleanly and clamps out-of-range pages', () => {
+  assert.equal(GALLERY_PAGE_SIZE, 30);
+  const list = Array.from({ length: 61 }, (_, i) => `item-${i + 1}`);
+
+  const page1 = paginateItems(list, 1);
+  assert.equal(page1.currentPage, 1);
+  assert.equal(page1.totalPages, 3);
+  assert.equal(page1.startIndex, 0);
+  assert.equal(page1.endIndex, 30);
+  assert.equal(page1.items.length, 30);
+  assert.equal(page1.items[0], 'item-1');
+  assert.equal(page1.items[29], 'item-30');
+
+  const page2 = paginateItems(list, 2);
+  assert.equal(page2.currentPage, 2);
+  assert.equal(page2.startIndex, 30);
+  assert.equal(page2.endIndex, 60);
+  assert.equal(page2.items.length, 30);
+  assert.equal(page2.items[0], 'item-31');
+
+  const page3 = paginateItems(list, 3);
+  assert.equal(page3.currentPage, 3);
+  assert.equal(page3.startIndex, 60);
+  assert.equal(page3.endIndex, 61);
+  assert.equal(page3.items.length, 1);
+  assert.equal(page3.items[0], 'item-61');
+
+  const clampedHigh = paginateItems(list, 99);
+  assert.equal(clampedHigh.currentPage, 3);
+
+  const clampedLow = paginateItems(list, 0);
+  assert.equal(clampedLow.currentPage, 1);
+
+  const empty = paginateItems([], 2);
+  assert.equal(empty.currentPage, 1);
+  assert.equal(empty.totalPages, 1);
+  assert.equal(empty.items.length, 0);
+});
+
+test('getPaginationTokens formats small and large page counts with clean ellipsis placement', () => {
+  assert.deepEqual(getPaginationTokens(1, 3), [1, 2, 3]);
+  assert.deepEqual(getPaginationTokens(2, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(getPaginationTokens(1, 218), [1, 2, 'ellipsis', 218]);
+  assert.deepEqual(getPaginationTokens(2, 218), [1, 2, 3, 'ellipsis', 218]);
+  assert.deepEqual(getPaginationTokens(10, 218), [1, 'ellipsis', 9, 10, 11, 'ellipsis', 218]);
+  assert.deepEqual(getPaginationTokens(218, 218), [1, 'ellipsis', 217, 218]);
+});
+
 

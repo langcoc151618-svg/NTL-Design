@@ -1151,66 +1151,106 @@
         font-size: 0.9375rem;
       }
 
-      .gallery-more-wrap {
-        margin-top: 32px;
+      .gallery-pagination {
+        margin-top: 40px;
         display: flex;
+        align-items: center;
         justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
-      .gallery-more-wrap[hidden] {
+      .gallery-pagination[hidden] {
         display: none;
       }
 
-      .gallery-more-btn {
+      .gallery-page-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        min-height: 46px;
-        padding: 11px 28px;
-        background: transparent;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: #ffffff;
         color: var(--ink);
-        border: 1px solid var(--line-strong);
-        border-radius: 2px;
+        border: 1px solid rgba(10, 10, 10, 0.06);
+        box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
         font-family: var(--font-body);
         font-size: 0.9375rem;
         font-weight: 600;
-        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
         cursor: pointer;
         transition:
           background-color 180ms var(--ease),
           color 180ms var(--ease),
           border-color 180ms var(--ease),
-          transform 180ms var(--ease);
+          transform 180ms var(--ease),
+          box-shadow 180ms var(--ease);
       }
 
-      .gallery-more-btn:hover,
-      .gallery-more-btn:focus-visible {
-        background: #0f766e;
-        color: #ffffff;
-        border-color: #0f766e;
-      }
-
-      .gallery-more-count {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: var(--ink-muted);
-        transition: color 180ms var(--ease);
-      }
-
-      .gallery-more-btn:hover .gallery-more-count,
-      .gallery-more-btn:focus-visible .gallery-more-count {
-        color: rgba(255, 255, 255, 0.84);
-      }
-
-      .gallery-more-icon {
+      .gallery-page-btn svg {
         flex-shrink: 0;
-        transition: transform 220ms var(--ease);
+        display: block;
       }
 
-      .gallery-more-btn[aria-expanded='true'] .gallery-more-icon {
-        transform: rotate(180deg);
+      .gallery-page-btn:hover:not(:disabled):not(.is-active),
+      .gallery-page-btn:focus-visible:not(:disabled):not(.is-active) {
+        background: #ffffff;
+        border-color: rgba(10, 10, 10, 0.24);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(10, 10, 10, 0.08);
+      }
+
+      .gallery-page-btn.is-active,
+      .gallery-page-btn[aria-current='page'] {
+        background: var(--ink);
+        color: #ffffff;
+        border-color: var(--ink);
+        box-shadow: 0 4px 12px rgba(10, 10, 10, 0.14);
+        cursor: default;
+      }
+
+      .gallery-page-btn:disabled {
+        background: rgba(255, 255, 255, 0.72);
+        color: rgba(10, 10, 10, 0.28);
+        border-color: rgba(10, 10, 10, 0.04);
+        box-shadow: none;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .gallery-page-ellipsis {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 44px;
+        color: var(--ink-muted);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        user-select: none;
+      }
+
+      @media (max-width: 640px) {
+        .gallery-pagination {
+          margin-top: 32px;
+          gap: 8px;
+        }
+
+        .gallery-page-btn {
+          min-width: 40px;
+          height: 40px;
+          font-size: 0.875rem;
+        }
+
+        .gallery-page-ellipsis {
+          min-width: 22px;
+          height: 40px;
+        }
       }
 
       .project-card {
@@ -4518,32 +4558,12 @@
 
           <div class="bento-grid" id="galleryGrid" data-testid="portfolio-gallery"></div>
 
-          <div class="gallery-more-wrap" id="galleryMoreWrap" hidden>
-            <button
-              type="button"
-              class="gallery-more-btn"
-              id="galleryMoreBtn"
-              aria-expanded="false"
-              aria-controls="galleryGrid"
-            >
-              <span class="gallery-more-label" id="galleryMoreLabel">Xem thêm</span>
-              <span class="gallery-more-count tabular" id="galleryMoreCount"></span>
-              <svg
-                class="gallery-more-icon"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-          </div>
+          <nav
+            class="gallery-pagination"
+            id="galleryPagination"
+            aria-label="Phân trang thư viện dự án"
+            hidden
+          ></nav>
         </div>
       </section>
 
@@ -4572,7 +4592,7 @@
             <div class="section-heading-group">
               <span class="section-index">04 — Quy trình</span>
               <h2 class="section-title process-heading-editorial" id="process-heading">
-                Làm việc <span class="process-heading-accent">cùng chúng tôi</span>
+                Làm việc <span class="process-heading-accent">cùng mình</span>
               </h2>
             </div>
           </div>
@@ -4995,7 +5015,10 @@
         buildProjectShareUrl,
         calculateQuoteSummary,
         formatBriefForShare,
+        GALLERY_PAGE_SIZE,
+        getPaginationTokens,
         getRelatedProjects,
+        paginateItems,
         parseProjectIdFromUrl,
         searchAndFilterProjects,
         stepZoomLevel,
@@ -6919,9 +6942,8 @@
         /* ================================================================
            3. GALLERY FILTERING & LIGHTBOX STATE
         ================================================================ */
-        const ALL_TAB_VISIBLE_ROWS = 6;
         let activeCategory = 'all';
-        let isAllExpanded = false;
+        let currentGalleryPage = 1;
         const shuffledByCategory = {};
         let visibleProjects = PROJECTS.slice();
         let activeLightboxIndex = -1;
@@ -6929,10 +6951,7 @@
 
         const galleryGrid = document.getElementById('galleryGrid');
         const galleryCount = document.getElementById('galleryCount');
-        const galleryMoreWrap = document.getElementById('galleryMoreWrap');
-        const galleryMoreBtn = document.getElementById('galleryMoreBtn');
-        const galleryMoreLabel = document.getElementById('galleryMoreLabel');
-        const galleryMoreCount = document.getElementById('galleryMoreCount');
+        const galleryPagination = document.getElementById('galleryPagination');
         const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
 
         function getAllTabColumnCount() {
@@ -7006,37 +7025,97 @@
           return 1.25;
         }
 
+        function renderGalleryPagination(currentPage, totalPages) {
+          if (!galleryPagination) return;
+          const gCopy = t().gallery;
+          galleryPagination.setAttribute('aria-label', gCopy.paginationAria);
+
+          if (totalPages <= 1) {
+            galleryPagination.hidden = true;
+            galleryPagination.innerHTML = '';
+            return;
+          }
+
+          galleryPagination.hidden = false;
+          const tokens = getPaginationTokens(currentPage, totalPages);
+          const prevDisabled = currentPage <= 1;
+          const nextDisabled = currentPage >= totalPages;
+
+          const prevBtnHtml = `
+            <button
+              type="button"
+              class="gallery-page-btn gallery-page-arrow"
+              data-gallery-page="${currentPage - 1}"
+              aria-label="${escapeHtml(gCopy.prevPageAria)}"
+              ${prevDisabled ? 'disabled aria-disabled="true"' : ''}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>`;
+
+          const nextBtnHtml = `
+            <button
+              type="button"
+              class="gallery-page-btn gallery-page-arrow"
+              data-gallery-page="${currentPage + 1}"
+              aria-label="${escapeHtml(gCopy.nextPageAria)}"
+              ${nextDisabled ? 'disabled aria-disabled="true"' : ''}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>`;
+
+          const pagesHtml = tokens
+            .map((token) => {
+              if (token === 'ellipsis') {
+                return '<span class="gallery-page-ellipsis" aria-hidden="true">…</span>';
+              }
+              const isActive = token === currentPage;
+              return `
+                <button
+                  type="button"
+                  class="gallery-page-btn${isActive ? ' is-active' : ''}"
+                  data-gallery-page="${token}"
+                  aria-label="${escapeHtml(gCopy.pageAria(token))}"
+                  ${isActive ? 'aria-current="page"' : ''}
+                >${token}</button>`;
+            })
+            .join('');
+
+          galleryPagination.innerHTML = `${prevBtnHtml}${pagesHtml}${nextBtnHtml}`;
+        }
+
+        function goToGalleryPage(nextPage, shouldScroll = true) {
+          currentGalleryPage = nextPage;
+          renderGallery();
+          if (shouldScroll) {
+            const gallerySection = document.getElementById('thu-vien');
+            if (gallerySection) {
+              gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
+
         function renderGallery() {
           const filteredProjects = filterProjects(PROJECTS, activeCategory);
-          const allInitialLimit = getAllTabColumnCount() * ALL_TAB_VISIBLE_ROWS;
-          const canToggleMore =
-            activeCategory === 'all' && filteredProjects.length > allInitialLimit;
-          const shouldTruncate = canToggleMore && !isAllExpanded;
-          const displayedProjects = shouldTruncate
-            ? filteredProjects.slice(0, allInitialLimit)
-            : filteredProjects;
+          const pageData = paginateItems(filteredProjects, currentGalleryPage, GALLERY_PAGE_SIZE);
+          currentGalleryPage = pageData.currentPage;
+          const displayedProjects = pageData.items;
 
           visibleProjects = filteredProjects;
           const gCopy = t().gallery;
-          galleryCount.textContent = gCopy.countTemplate(
-            displayedProjects.length,
-            PROJECTS.length
-          );
+          galleryCount.textContent =
+            pageData.totalPages > 1
+              ? gCopy.pageRangeTemplate(
+                  pageData.startIndex + 1,
+                  pageData.endIndex,
+                  filteredProjects.length
+                )
+              : gCopy.countTemplate(displayedProjects.length, PROJECTS.length);
 
-          if (galleryMoreWrap && galleryMoreBtn && galleryMoreLabel && galleryMoreCount) {
-            if (canToggleMore) {
-              const hiddenCount = filteredProjects.length - allInitialLimit;
-              galleryMoreWrap.hidden = false;
-              galleryMoreBtn.setAttribute('aria-expanded', isAllExpanded ? 'true' : 'false');
-              galleryMoreLabel.textContent = isAllExpanded ? gCopy.showLess : gCopy.showMore;
-              galleryMoreCount.textContent = isAllExpanded
-                ? ''
-                : gCopy.moreImagesSuffix(hiddenCount);
-              galleryMoreCount.hidden = isAllExpanded;
-            } else {
-              galleryMoreWrap.hidden = true;
-            }
-          }
+          renderGalleryPagination(pageData.currentPage, pageData.totalPages);
 
           galleryGrid.classList.toggle(
             'is-compact-cols',
@@ -7064,7 +7143,7 @@
                 shortestCol = c;
               }
             }
-            columns[shortestCol].push({ project, index });
+            columns[shortestCol].push({ project, index: pageData.startIndex + index });
             colHeights[shortestCol] += getEstimatedCardHeightRatio(project);
           });
 
@@ -7138,16 +7217,15 @@
           });
         }
 
-        if (galleryMoreBtn) {
-          galleryMoreBtn.addEventListener('click', () => {
-            isAllExpanded = !isAllExpanded;
-            renderGallery();
-            if (!isAllExpanded) {
-              const gallerySection = document.getElementById('thu-vien');
-              if (gallerySection) {
-                gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }
+        if (galleryPagination) {
+          galleryPagination.addEventListener('click', (event) => {
+            const target = event.target instanceof Element
+              ? event.target.closest('button[data-gallery-page]')
+              : null;
+            if (!target || target.disabled) return;
+            const nextPage = Number(target.getAttribute('data-gallery-page'));
+            if (!Number.isFinite(nextPage) || nextPage === currentGalleryPage) return;
+            goToGalleryPage(nextPage, true);
           });
         }
 
@@ -7162,7 +7240,7 @@
         filterButtons.forEach((btn, idx) => {
           btn.addEventListener('click', () => {
             activeCategory = btn.getAttribute('data-filter') || 'all';
-            isAllExpanded = false;
+            currentGalleryPage = 1;
             getShuffledProjects(activeCategory, true);
             filterButtons.forEach((b) =>
               b.setAttribute('aria-selected', b === btn ? 'true' : 'false')
