@@ -226,7 +226,6 @@ export interface LocaleDictionary {
     sharedBtn: string;
     shareAria: string;
     inquireBtn: string;
-    swipeHint: string;
   };
 }
 
@@ -698,7 +697,6 @@ export const UI_COPY: Record<Locale, LocaleDictionary> = {
       sharedBtn: 'Đã sao chép ✓',
       shareAria: 'Sao chép đường dẫn trực tiếp đến dự án này',
       inquireBtn: 'Trao đổi dự án tương tự',
-      swipeHint: '← Vuốt chuyển ảnh →',
     },
   },
   en: {
@@ -1161,7 +1159,6 @@ export const UI_COPY: Record<Locale, LocaleDictionary> = {
       sharedBtn: 'Link copied ✓',
       shareAria: 'Copy direct link to this project',
       inquireBtn: 'Discuss a similar project',
-      swipeHint: '← Swipe to browse →',
     },
   },
 };

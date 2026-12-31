@@ -808,7 +808,7 @@
       .section {
         padding: 96px 0;
         border-bottom: 1px solid var(--line);
-        scroll-margin-top: calc(var(--header-h) + 8px);
+        scroll-margin-top: var(--header-h);
       }
 
       .section-alt {
@@ -1345,7 +1345,8 @@
       }
 
       .about-bio-col {
-        padding-bottom: 48px;
+        align-self: center;
+        padding-bottom: 76px;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -3042,6 +3043,75 @@
         display: block;
       }
 
+      .contact-quick-drawer {
+        display: none;
+        margin-top: 20px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .contact-quick-drawer.is-open {
+        display: block;
+      }
+
+      .contact-quick-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .contact-quick-title {
+        font-family: var(--font-display);
+        font-size: 1.0625rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .contact-pill-brief[aria-expanded='true'] {
+        border-color: #0d9488;
+        color: #0f766e;
+        background: #f0fdfa;
+      }
+
+      .contact-pill-brief[aria-expanded='true'] .contact-pill-arrow {
+        transform: rotate(180deg);
+      }
+
+      .brief-selection-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(13, 148, 136, 0.28);
+        background: #f0fdfa;
+        color: #115e59;
+        font-size: 0.875rem;
+      }
+
+      .brief-selection-banner[hidden] {
+        display: none;
+      }
+
+      .brief-selection-clear {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: #0f766e;
+        padding: 2px 6px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .brief-selection-clear:hover {
+        background: rgba(13, 148, 136, 0.14);
+      }
+
       .contact-social-divider {
         margin-top: 28px;
         padding-top: 20px;
@@ -3067,13 +3137,143 @@
         color: #0d9488;
       }
 
-      /* Optimize initial render cost for lower below-the-fold sections */
-      #dich-vu,
-      #quy-trinh,
-      #bao-gia,
-      #lien-he {
-        content-visibility: auto;
-        contain-intrinsic-size: auto 900px;
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-field.is-full {
+        grid-column: 1 / -1;
+      }
+
+      .form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 11px 14px;
+        min-height: 44px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        font-size: 0.9375rem;
+        color: var(--ink);
+        transition: border-color 160ms var(--ease);
+      }
+
+      .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-input:hover,
+      .form-select:hover,
+      .form-textarea:hover {
+        border-color: #a3a3a3;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: var(--ink);
+        outline: none;
+      }
+
+      .form-input[aria-invalid='true'],
+      .form-textarea[aria-invalid='true'] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .field-error {
+        font-size: 0.8125rem;
+        color: var(--accent);
+        min-height: 18px;
+      }
+
+      .form-footer {
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .form-note {
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      .form-success {
+        display: none;
+        padding: 8px 0;
+      }
+
+      .form-success.is-visible {
+        display: block;
+      }
+
+      .success-ref {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        margin-bottom: 10px;
+      }
+
+      .success-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+      }
+
+      .success-summary {
+        margin: 20px 0 20px 0;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        gap: 8px;
+        font-size: 0.9375rem;
+      }
+
+      .success-handoff-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .success-handoff-hint {
+        margin: 0 0 16px 0;
+        padding: 10px 14px;
+        border: 1px solid #99f6e4;
+        border-radius: 4px;
+        background: #f0fdfa;
+        color: #0f766e;
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+
+      .success-handoff-hint[hidden] {
+        display: none;
+      }
+
+      .success-reset-row {
+        padding-top: 8px;
       }
 
       /* ================================================================
@@ -3206,12 +3406,10 @@
         cursor: zoom-in;
         user-select: none;
         -webkit-user-select: none;
-        touch-action: pan-y;
       }
 
       .lightbox-media-frame.is-zoomed {
         cursor: grab;
-        touch-action: none;
       }
 
       .lightbox-media-frame.is-zoomed.is-panning {
@@ -3236,9 +3434,7 @@
       }
 
       .lightbox-media-frame.is-panning img,
-      .lightbox-media-frame.is-panning svg,
-      .lightbox-media-frame.is-swiping img,
-      .lightbox-media-frame.is-swiping svg {
+      .lightbox-media-frame.is-panning svg {
         transition: none;
       }
 
@@ -3248,24 +3444,6 @@
         max-width: 100%;
         max-height: 68vh;
         object-fit: contain;
-      }
-
-      .lightbox-swipe-hint {
-        position: absolute;
-        left: 16px;
-        bottom: 16px;
-        z-index: 4;
-        display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--ink-secondary);
-        pointer-events: none;
       }
 
       .lightbox-zoom-bar {
@@ -3549,6 +3727,7 @@
         }
 
         .about-bio-col {
+          align-self: stretch;
           padding-bottom: 12px;
         }
 
@@ -3610,82 +3789,27 @@
           display: none;
         }
 
-        .lang-globe-btn,
-        .mobile-menu-btn {
-          width: 44px;
-          height: 44px;
-          min-width: 44px;
-          min-height: 44px;
-        }
-
         .mobile-menu-btn {
           display: inline-flex;
         }
 
         .hero-stage {
-          min-height: 520px;
-          padding-top: 14px;
-          padding-bottom: 18px;
+          min-height: 540px;
+          padding-top: 16px;
+          padding-bottom: 20px;
         }
 
         .hero-editorial-copy {
-          width: 100%;
-          max-width: 100%;
-          height: auto;
-          padding: 12px 0 16px;
+          padding: 16px 0;
           background: transparent;
         }
 
         .hero-lead {
-          width: 100%;
-          max-width: 100%;
-          font-size: clamp(2.5rem, 11.5vw, 3.5rem);
-        }
-
-        .hero-subcopy {
-          width: 100%;
-          max-width: 100%;
-        }
-
-        .hero-cta-row {
-          width: 100%;
-          max-width: 100%;
-        }
-
-        .hero-cta-row .btn {
-          min-height: 44px;
+          font-size: clamp(2.6rem, 11.5vw, 3.5rem);
         }
 
         .core-values-grid {
           grid-template-columns: 1fr;
-        }
-
-        .gallery-toolbar {
-          gap: 12px;
-          margin-bottom: 24px;
-          padding-bottom: 14px;
-        }
-
-        .filter-tabs {
-          width: calc(100% + 40px);
-          margin-left: -20px;
-          margin-right: -20px;
-          padding: 2px 20px;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          scroll-snap-type: x proximity;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
-        }
-
-        .filter-tabs::-webkit-scrollbar {
-          display: none;
-        }
-
-        .filter-btn {
-          min-height: 44px;
-          padding: 10px 16px;
-          scroll-snap-align: start;
         }
 
         .bento-grid,
@@ -3714,6 +3838,10 @@
 
         .section {
           padding: 64px 0;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
         }
 
         .contact-form-wrap {
@@ -3752,9 +3880,8 @@
 
         .pricing-tab-btn {
           flex: 1 1 auto;
-          min-height: 44px;
           text-align: center;
-          padding: 10px 14px;
+          padding: 9px 14px;
           font-size: 0.875rem;
         }
 
@@ -3801,26 +3928,6 @@
           gap: 10px;
         }
 
-        .pricing-quote-bar {
-          padding: 16px;
-        }
-
-        .pricing-quote-actions {
-          width: 100%;
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: 8px;
-        }
-
-        .pricing-quote-actions .btn {
-          min-height: 44px;
-        }
-
-        .pricing-qty-btn {
-          width: 32px;
-          height: 32px;
-        }
-
         .service-card {
           padding: 26px 22px;
         }
@@ -3835,87 +3942,21 @@
           justify-content: space-between;
         }
 
-        .lightbox {
-          padding: 12px;
+        .gallery-search-box {
+          width: 100%;
+          flex: 1 1 220px;
         }
 
-        .lightbox-dialog {
-          max-height: 92dvh;
-          border-radius: 10px;
-        }
-
-        .lightbox-media {
-          padding: 16px 14px 66px;
-          min-height: 220px;
-        }
-
-        .lightbox-media-frame,
-        .lightbox-media-frame img,
-        .lightbox-media-frame svg,
-        .lightbox-media-frame.is-natural-ratio img {
-          max-height: 46dvh;
-        }
-
-        .lightbox-swipe-hint {
-          display: inline-flex;
-          left: 12px;
-          bottom: 12px;
-          padding: 6px 8px;
-          font-size: 0.68rem;
-          max-width: calc(100% - 164px);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .lightbox-zoom-bar {
-          right: 12px;
-          bottom: 12px;
-        }
-
-        .lightbox-zoom-btn,
-        .lightbox-zoom-readout {
-          min-width: 44px;
-          height: 44px;
-        }
-
-        .lightbox-close {
-          width: 44px;
-          height: 44px;
+        .gallery-search-kbd {
+          display: none;
         }
 
         .lightbox-body {
-          padding: 20px 18px;
-          gap: 16px;
-        }
-
-        .lightbox-title {
-          font-size: 1.35rem;
-        }
-
-        .lightbox-spec-row {
-          flex-direction: column;
-          gap: 4px;
-        }
-
-        .lightbox-spec-val {
-          text-align: left;
+          padding: 22px 20px;
         }
 
         .lightbox-related-grid {
           gap: 8px;
-        }
-
-        .lightbox-nav-btns {
-          width: 100%;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
-        }
-
-        .lightbox-nav-btns .btn {
-          width: 100%;
-          min-height: 44px;
         }
 
         .footer-top {
@@ -4657,6 +4698,151 @@
                 </button>
               </div>
 
+              <div class="contact-quick-drawer" id="quickMessageDrawer" aria-hidden="true">
+                <div class="contact-quick-header">
+                  <h3 class="contact-quick-title">Gửi yêu cầu thiết kế</h3>
+                  <button
+                    type="button"
+                    class="lightbox-close"
+                    id="closeMessageFormBtn"
+                    aria-label="Đóng khung gửi yêu cầu"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div class="brief-selection-banner" id="briefSelectionBanner" hidden>
+                  <span id="briefSelectionText"></span>
+                  <button type="button" class="brief-selection-clear" id="briefSelectionClear">
+                    Xóa chọn
+                  </button>
+                </div>
+
+                <form id="contactForm" novalidate>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="inputName" class="form-label">Họ và tên *</label>
+                      <input
+                        id="inputName"
+                        name="name"
+                        type="text"
+                        class="form-input"
+                        autocomplete="name"
+                        placeholder="Nguyễn Minh Quân"
+                        required
+                      />
+                      <span class="field-error" id="errorName" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="inputEmail" class="form-label">Email liên hệ *</label>
+                      <input
+                        id="inputEmail"
+                        name="email"
+                        type="email"
+                        class="form-input"
+                        autocomplete="email"
+                        placeholder="quan@doanhnghiep.vn"
+                        required
+                      />
+                      <span class="field-error" id="errorEmail" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="inputCompany" class="form-label">Thương hiệu / Doanh nghiệp *</label>
+                      <input
+                        id="inputCompany"
+                        name="company"
+                        type="text"
+                        class="form-input"
+                        autocomplete="organization"
+                        placeholder="Tên thương hiệu hoặc shop"
+                        required
+                      />
+                      <span class="field-error" id="errorCompany" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="inputService" class="form-label">Hạng mục quan tâm</label>
+                      <select id="inputService" name="service" class="form-select">
+                        <option value="Logo & Nhận diện thương hiệu">
+                          Logo &amp; Nhận diện thương hiệu
+                        </option>
+                        <option value="Bao bì & Tem nhãn">Bao bì &amp; Tem nhãn</option>
+                        <option value="Social Media theo tháng">Social Media theo tháng</option>
+                        <option value="POSM & Ấn phẩm">POSM &amp; Ấn phẩm</option>
+                        <option value="Profile / Hồ sơ năng lực">Profile / Hồ sơ năng lực</option>
+                        <option value="Key Visual & E-Com">Key Visual &amp; E-Com</option>
+                      </select>
+                      <span class="field-error" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="form-field is-full">
+                      <label for="inputBudget" class="form-label">Ngân sách dự kiến</label>
+                      <select id="inputBudget" name="budget" class="form-select">
+                        <option value="Dưới 1 triệu VNĐ">Dưới 1 triệu VNĐ</option>
+                        <option value="1 – 3 triệu VNĐ">1 – 3 triệu VNĐ</option>
+                        <option value="3 – 5 triệu VNĐ" selected>3 – 5 triệu VNĐ</option>
+                        <option value="5 – 10 triệu VNĐ">5 – 10 triệu VNĐ</option>
+                        <option value="Trên 10 triệu VNĐ">Trên 10 triệu VNĐ</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field is-full">
+                      <label for="inputMessage" class="form-label">Mô tả mục tiêu dự án *</label>
+                      <textarea
+                        id="inputMessage"
+                        name="message"
+                        class="form-textarea"
+                        placeholder="Chia sẻ bối cảnh thương hiệu, bài toán thiết kế cần giải quyết và mốc thời gian ra mắt mong muốn..."
+                        required
+                      ></textarea>
+                      <span class="field-error" id="errorMessage" role="alert"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-footer">
+                    <span class="form-note">Thông tin dự án được bảo mật tuyệt đối (NDA).</span>
+                    <button type="submit" class="btn btn-primary" id="submitBriefBtn">
+                      Gửi yêu cầu tư vấn
+                    </button>
+                  </div>
+                </form>
+
+                <div class="form-success" id="formSuccess" aria-live="polite">
+                  <div class="success-ref tabular" id="successRef"></div>
+                  <h3 class="success-title" id="successTitle">Brief của bạn đã sẵn sàng để gửi</h3>
+                  <p class="about-prose" id="successDesc" style="margin-bottom: 0">
+                    Chọn gửi nhanh qua Zalo (tự động sao chép nội dung để dán ngay) hoặc mở sẵn Email
+                    tới NTL Dezign.
+                  </p>
+                  <div class="success-summary" id="successSummary"></div>
+                  <div class="success-handoff-actions">
+                    <a
+                      href="https://zalo.me/0971346523"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary"
+                      id="handoffZaloLink"
+                    >
+                      Sao chép brief &amp; mở Zalo →
+                    </a>
+                    <a href="mailto:ntl056473@gmail.com" class="btn btn-secondary" id="handoffEmailLink">
+                      Gửi qua Email
+                    </a>
+                    <button type="button" class="btn btn-ghost" id="handoffCopyBtn">
+                      Sao chép nội dung
+                    </button>
+                  </div>
+                  <p class="success-handoff-hint" id="handoffZaloHint" hidden></p>
+                  <div class="success-reset-row">
+                    <button type="button" class="btn btn-ghost" id="resetFormBtn">
+                      Tạo yêu cầu khác
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <div class="contact-social-divider">
                 <a
                   href="https://www.behance.net/thelinh0809"
@@ -4748,7 +4934,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>Copyright 2027 © NTL Dezign. All Rights Reserved</span>
+          <span>Copyright 2026 © NTL Dezign. All Rights Reserved</span>
           <a href="#hero" class="nav-link" style="padding: 4px 0">Lên đầu trang ↑</a>
         </div>
       </div>
@@ -4803,11 +4989,14 @@
 
     <script type="module">
       import {
+        buildBriefMailtoUrl,
+        buildBriefPrefill,
+        buildMultiItemBriefPrefill,
+        buildProjectShareUrl,
         calculateQuoteSummary,
-        computeSwipePreviewOffset,
+        formatBriefForShare,
         getRelatedProjects,
         parseProjectIdFromUrl,
-        resolveSwipeDirection,
         searchAndFilterProjects,
         stepZoomLevel,
         toggleQuoteItem,
@@ -4819,7 +5008,6 @@
         resolveInitialLocale,
         UI_COPY,
       } from '/src/lib/i18n';
-      import { getLocalizedProject } from '/src/lib/projectTranslations';
 
       (function () {
         'use strict';
@@ -6266,13 +6454,9 @@
           if (!ctx) return;
 
           const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const getBlueprintDpr = () => {
-            const isCompact = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-            return Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 1.5);
-          };
           let width = 0;
           let height = 0;
-          let dpr = getBlueprintDpr();
+          let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           let pointer = { x: 0.56, y: 0.44, tx: 0.56, ty: 0.44 };
           let rafId = null;
           let isVisible = true;
@@ -6366,7 +6550,7 @@
             const rect = canvas.parentElement.getBoundingClientRect();
             width = Math.max(320, Math.floor(rect.width));
             height = Math.max(460, Math.floor(rect.height));
-            dpr = getBlueprintDpr();
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -6683,7 +6867,7 @@
             }
             ctx.restore();
 
-            if (!prefersReduced && isVisible && !document.hidden) {
+            if (!prefersReduced && isVisible) {
               rafId = requestAnimationFrame(drawFrame);
             }
           }
@@ -6717,7 +6901,7 @@
             const observer = new IntersectionObserver(
               (entries) => {
                 isVisible = entries[0].isIntersecting;
-                if (isVisible && !document.hidden && !prefersReduced && !rafId) {
+                if (isVisible && !prefersReduced && !rafId) {
                   rafId = requestAnimationFrame(drawFrame);
                 } else if (!isVisible && rafId) {
                   cancelAnimationFrame(rafId);
@@ -6728,15 +6912,6 @@
             );
             observer.observe(canvas);
           }
-
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden && rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            } else if (!document.hidden && isVisible && !prefersReduced && !rafId) {
-              rafId = requestAnimationFrame(drawFrame);
-            }
-          });
 
           resize();
         }
@@ -6894,7 +7069,6 @@
           });
 
           const renderCardHtml = ({ project, index }) => {
-            const localized = getLocalizedProject(project, currentLocale);
             const isNatural = Boolean(project.autoAspect || !project.aspect);
             const visualStyle =
               project.aspect && project.aspect !== 'auto'
@@ -6903,19 +7077,17 @@
             const visualClass = isNatural
               ? 'project-visual is-natural-ratio'
               : 'project-visual';
-            const safeNote = escapeHtml(localized.note || localized.title);
-            const safeAlt = escapeHtml(localized.imageAlt || localized.title);
-            const loadingAttrs =
-              index < 8
-                ? 'loading="eager" fetchpriority="high" decoding="async"'
-                : 'loading="lazy" decoding="async"';
+            const safeTitle = escapeHtml(project.title);
+            const safeNote = escapeHtml(project.note || project.title);
+            const safeAlt = escapeHtml(project.imageAlt || project.title);
             const mediaHtml = project.artworkSvg
               ? project.artworkSvg
               : `<img
                   src="${project.imageSrc}"
                   alt="${safeAlt}"
                   data-auto-ratio="${isNatural ? 'true' : 'false'}"
-                  ${loadingAttrs}
+                  loading="lazy"
+                  decoding="async"
                 />`;
 
             return `
@@ -6924,7 +7096,7 @@
                   type="button"
                   class="project-trigger"
                   data-project-index="${index}"
-                  aria-label="${escapeHtml(gCopy.viewProjectAria(localized.title))}"
+                  aria-label="${escapeHtml(gCopy.viewProjectAria(project.title))}"
                 >
                   <div class="${visualClass}"${visualStyle}>
                     <div class="project-artwork">
@@ -7083,38 +7255,14 @@
           }
         }
 
-        const prefetchedImages = new Set();
-        function prefetchAdjacentLightboxImages() {
-          if (!visibleProjects.length || activeLightboxIndex < 0) return;
-          const prevIdx = getAdjacentIndex(activeLightboxIndex, visibleProjects.length, -1);
-          const nextIdx = getAdjacentIndex(activeLightboxIndex, visibleProjects.length, 1);
-          [prevIdx, nextIdx].forEach((idx) => {
-            const item = visibleProjects[idx];
-            if (item && item.imageSrc && !prefetchedImages.has(item.imageSrc)) {
-              prefetchedImages.add(item.imageSrc);
-              const pre = new Image();
-              pre.decoding = 'async';
-              pre.src = item.imageSrc;
-            }
-          });
-        }
-
-        function navigateLightboxByStep(delta) {
-          if (!visibleProjects.length) return;
-          activeLightboxIndex = getAdjacentIndex(activeLightboxIndex, visibleProjects.length, delta);
-          renderLightboxContent();
-        }
-
         function renderLightboxContent(overrideProject = null) {
           const project = overrideProject || visibleProjects[activeLightboxIndex];
           if (!project) return;
           activeLightboxProject = project;
-          const localized = getLocalizedProject(project, currentLocale);
           lightboxZoom = ZOOM_STEPS[0];
           lightboxPanX = 0;
           lightboxPanY = 0;
           syncProjectUrlHash(project.id);
-          prefetchAdjacentLightboxImages();
 
           const lbCopy = t().lightbox;
           const catLabel = t().gallery.categoryLabels[project.category] || project.categoryLabel;
@@ -7129,13 +7277,12 @@
               : '';
           const mediaHtml = project.artworkSvg
             ? project.artworkSvg
-            : `<img src="${project.imageSrc}" alt="${escapeHtml(localized.imageAlt || localized.title)}" draggable="false" />`;
+            : `<img src="${project.imageSrc}" alt="${escapeHtml(project.imageAlt || project.title)}" draggable="false" />`;
 
           lightboxMedia.innerHTML = `
             <div class="${frameClass}"${frameStyle} id="lightboxMediaFrame">
               ${mediaHtml}
             </div>
-            <span class="lightbox-swipe-hint" id="lightboxSwipeHint" aria-hidden="true">${escapeHtml(lbCopy.swipeHint)}</span>
             <div class="lightbox-zoom-bar" role="group" aria-label="${escapeHtml(lbCopy.zoomGroupAria)}">
               <button type="button" class="lightbox-zoom-btn" id="lightboxZoomOutBtn" aria-label="${escapeHtml(lbCopy.zoomOutAria)}" disabled>−</button>
               <button type="button" class="lightbox-zoom-readout tabular" id="lightboxZoomResetBtn" aria-label="${escapeHtml(lbCopy.zoomResetAria)}">100%</button>
@@ -7175,176 +7322,40 @@
             let originPanX = 0;
             let originPanY = 0;
 
-            let swipeActive = false;
-            let swipeStartX = 0;
-            let swipeStartY = 0;
-            let swipeStartTime = 0;
-            let swipeLockedHorizontal = false;
-            let suppressNextClick = false;
-
-            const setSwipeVisualOffset = (offsetPx, isSwiping) => {
-              const target = frameEl.querySelector('img, svg');
-              frameEl.classList.toggle('is-swiping', isSwiping);
-              if (target && lightboxZoom <= 1) {
-                target.style.transform =
-                  offsetPx === 0 ? 'translate3d(0px, 0px, 0) scale(1)' : `translate3d(${offsetPx}px, 0px, 0) scale(1)`;
-              }
-            };
-
-            const finishSwipe = (endX, endY) => {
-              if (!swipeActive) return;
-              swipeActive = false;
-              const deltaX = endX - swipeStartX;
-              const deltaY = endY - swipeStartY;
-              const durationMs = performance.now() - swipeStartTime;
-              const direction = resolveSwipeDirection({
-                deltaX,
-                deltaY,
-                durationMs,
-                zoom: lightboxZoom,
-              });
-              if (swipeLockedHorizontal || direction) {
-                suppressNextClick = true;
-              }
-              swipeLockedHorizontal = false;
-              setSwipeVisualOffset(0, false);
-              if (direction === 'next') {
-                navigateLightboxByStep(1);
-              } else if (direction === 'prev') {
-                navigateLightboxByStep(-1);
-              }
-            };
-
-            // Touch swipe events for mobile / tablet touchscreens (unzoomed only)
-            frameEl.addEventListener(
-              'touchstart',
-              (e) => {
-                if (lightboxZoom > 1 || e.touches.length !== 1) {
-                  swipeActive = false;
-                  return;
-                }
-                const touch = e.touches[0];
-                swipeActive = true;
-                swipeLockedHorizontal = false;
-                swipeStartX = touch.clientX;
-                swipeStartY = touch.clientY;
-                swipeStartTime = performance.now();
-              },
-              { passive: true }
-            );
-
-            frameEl.addEventListener(
-              'touchmove',
-              (e) => {
-                if (!swipeActive || lightboxZoom > 1 || e.touches.length !== 1) return;
-                const touch = e.touches[0];
-                const dx = touch.clientX - swipeStartX;
-                const dy = touch.clientY - swipeStartY;
-                if (!swipeLockedHorizontal) {
-                  if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
-                    swipeActive = false;
-                    setSwipeVisualOffset(0, false);
-                    return;
-                  }
-                  if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-                    swipeLockedHorizontal = true;
-                  }
-                }
-                if (swipeLockedHorizontal) {
-                  if (e.cancelable) e.preventDefault();
-                  setSwipeVisualOffset(computeSwipePreviewOffset(dx), true);
-                }
-              },
-              { passive: false }
-            );
-
-            frameEl.addEventListener(
-              'touchend',
-              (e) => {
-                if (!swipeActive) return;
-                const touch = e.changedTouches[0];
-                if (!touch) {
-                  swipeActive = false;
-                  setSwipeVisualOffset(0, false);
-                  return;
-                }
-                finishSwipe(touch.clientX, touch.clientY);
-              },
-              { passive: true }
-            );
-
-            frameEl.addEventListener(
-              'touchcancel',
-              () => {
-                swipeActive = false;
-                swipeLockedHorizontal = false;
-                setSwipeVisualOffset(0, false);
-              },
-              { passive: true }
-            );
-
-            // Pointer pan when zoomed (> 1) & desktop mouse drag-swipe when unzoomed (<= 1)
             frameEl.addEventListener('pointerdown', (e) => {
-              if (lightboxZoom > 1) {
-                isPointerDown = true;
-                didDrag = false;
-                startX = e.clientX;
-                startY = e.clientY;
-                originPanX = lightboxPanX;
-                originPanY = lightboxPanY;
-                frameEl.classList.add('is-panning');
-                frameEl.setPointerCapture(e.pointerId);
-                return;
-              }
-              if (e.pointerType !== 'touch' && e.button === 0) {
-                swipeActive = true;
-                swipeLockedHorizontal = false;
-                swipeStartX = e.clientX;
-                swipeStartY = e.clientY;
-                swipeStartTime = performance.now();
-              }
+              if (lightboxZoom <= 1) return;
+              isPointerDown = true;
+              didDrag = false;
+              startX = e.clientX;
+              startY = e.clientY;
+              originPanX = lightboxPanX;
+              originPanY = lightboxPanY;
+              frameEl.classList.add('is-panning');
+              frameEl.setPointerCapture(e.pointerId);
             });
 
             frameEl.addEventListener('pointermove', (e) => {
-              if (isPointerDown && lightboxZoom > 1) {
-                const dx = e.clientX - startX;
-                const dy = e.clientY - startY;
-                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
-                const maxOffset = Math.round((lightboxZoom - 1) * 180);
-                lightboxPanX = Math.max(-maxOffset, Math.min(maxOffset, originPanX + dx));
-                lightboxPanY = Math.max(-maxOffset, Math.min(maxOffset, originPanY + dy));
-                applyLightboxZoomTransform();
-                return;
-              }
-              if (swipeActive && e.pointerType !== 'touch' && lightboxZoom <= 1) {
-                const dx = e.clientX - swipeStartX;
-                const dy = e.clientY - swipeStartY;
-                if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-                  swipeLockedHorizontal = true;
-                }
-                if (swipeLockedHorizontal) {
-                  setSwipeVisualOffset(computeSwipePreviewOffset(dx), true);
-                }
-              }
+              if (!isPointerDown || lightboxZoom <= 1) return;
+              const dx = e.clientX - startX;
+              const dy = e.clientY - startY;
+              if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+              const maxOffset = Math.round((lightboxZoom - 1) * 180);
+              lightboxPanX = Math.max(-maxOffset, Math.min(maxOffset, originPanX + dx));
+              lightboxPanY = Math.max(-maxOffset, Math.min(maxOffset, originPanY + dy));
+              applyLightboxZoomTransform();
             });
 
-            const endPointer = (e) => {
-              if (isPointerDown) {
-                isPointerDown = false;
-                frameEl.classList.remove('is-panning');
-              }
-              if (swipeActive && e.pointerType !== 'touch') {
-                finishSwipe(e.clientX, e.clientY);
-              }
+            const endPan = () => {
+              isPointerDown = false;
+              frameEl.classList.remove('is-panning');
             };
 
-            frameEl.addEventListener('pointerup', endPointer);
-            frameEl.addEventListener('pointercancel', endPointer);
+            frameEl.addEventListener('pointerup', endPan);
+            frameEl.addEventListener('pointercancel', endPan);
 
             frameEl.addEventListener('click', () => {
-              if (didDrag || suppressNextClick) {
+              if (didDrag) {
                 didDrag = false;
-                suppressNextClick = false;
                 return;
               }
               setLightboxZoom(lightboxZoom > 1 ? ZOOM_STEPS[0] : 2);
@@ -7352,20 +7363,20 @@
           }
 
           lightboxMeta.textContent = `${catLabel} · ${project.year}`;
-          lightboxTitle.textContent = localized.title;
-          lightboxDesc.textContent = localized.description;
+          lightboxTitle.textContent = project.title;
+          lightboxDesc.textContent = project.description;
           lightboxSpecs.innerHTML = `
             <div class="lightbox-spec-row">
               <span class="lightbox-spec-label">${escapeHtml(lbCopy.clientLabel)}</span>
-              <span class="lightbox-spec-val">${escapeHtml(localized.client)}</span>
+              <span class="lightbox-spec-val">${escapeHtml(project.client)}</span>
             </div>
             <div class="lightbox-spec-row">
               <span class="lightbox-spec-label">${escapeHtml(lbCopy.impactLabel)}</span>
-              <span class="lightbox-spec-val tabular">${escapeHtml(localized.impactMetric)}</span>
+              <span class="lightbox-spec-val tabular">${escapeHtml(project.impactMetric)}</span>
             </div>
             <div class="lightbox-spec-row">
               <span class="lightbox-spec-label">${escapeHtml(lbCopy.deliverablesLabel)}</span>
-              <span class="lightbox-spec-val">${escapeHtml(localized.deliverables)}</span>
+              <span class="lightbox-spec-val">${escapeHtml(project.deliverables)}</span>
             </div>
           `;
 
@@ -7378,19 +7389,18 @@
               lightboxRelated.hidden = false;
               lightboxRelatedGrid.innerHTML = relatedList
                 .map((rel) => {
-                  const localizedRel = getLocalizedProject(rel, currentLocale);
                   const thumbMedia = rel.artworkSvg
                     ? rel.artworkSvg
-                    : `<img src="${rel.imageSrc}" alt="${escapeHtml(localizedRel.imageAlt || localizedRel.title)}" loading="lazy" decoding="async" />`;
+                    : `<img src="${rel.imageSrc}" alt="${escapeHtml(rel.imageAlt || rel.title)}" loading="lazy" />`;
                   return `
                     <button
                       type="button"
                       class="lightbox-related-card"
                       data-related-id="${escapeHtml(rel.id)}"
-                      aria-label="${escapeHtml(lbCopy.relatedAria(localizedRel.title))}"
+                      aria-label="${escapeHtml(lbCopy.relatedAria(rel.title))}"
                     >
                       <span class="lightbox-related-thumb">${thumbMedia}</span>
-                      <span class="lightbox-related-title">${escapeHtml(localizedRel.note || localizedRel.title)}</span>
+                      <span class="lightbox-related-title">${escapeHtml(rel.note || rel.title)}</span>
                     </button>`;
                 })
                 .join('');
@@ -7616,13 +7626,9 @@
           if (!ctx) return;
 
           const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const getAboutBlueprintDpr = () => {
-            const isCompact = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-            return Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 2);
-          };
           let width = 0;
           let height = 0;
-          let dpr = getAboutBlueprintDpr();
+          let dpr = Math.min(window.devicePixelRatio || 1, 2);
           let rafId = null;
           let isVisible = false;
           let lastDraw = 0;
@@ -7715,7 +7721,7 @@
             width = rect.width;
             height = rect.height;
             if (width <= 0 || height <= 0) return;
-            dpr = getAboutBlueprintDpr();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -8033,7 +8039,7 @@
               drawPlusMotif(plusX, plusY, 46);
             }
 
-            if (!prefersReduced && isVisible && !document.hidden) {
+            if (!prefersReduced && isVisible) {
               rafId = requestAnimationFrame(drawFrame);
             }
           }
@@ -8062,7 +8068,7 @@
             const io = new IntersectionObserver(
               (entries) => {
                 isVisible = entries[0].isIntersecting;
-                if (isVisible && !document.hidden) {
+                if (isVisible) {
                   measureAnchors();
                   if (!prefersReduced && !rafId) {
                     rafId = requestAnimationFrame(drawFrame);
@@ -8078,15 +8084,6 @@
             );
             io.observe(section);
           }
-
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden && rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            } else if (!document.hidden && isVisible && !prefersReduced && !rafId) {
-              rafId = requestAnimationFrame(drawFrame);
-            }
-          });
 
           resize();
         }
@@ -8609,15 +8606,48 @@
         renderPricing();
 
         /* ================================================================
-           7. CONTACT CTA FOCUS & EMAIL COPY HANDLERS
+           7. CONTACT FORM VALIDATION, PREFILL & PERSISTENCE
         ================================================================ */
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const successRef = document.getElementById('successRef');
+        const successSummary = document.getElementById('successSummary');
+        const resetFormBtn = document.getElementById('resetFormBtn');
         const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+        const inputName = document.getElementById('inputName');
+        const inputEmail = document.getElementById('inputEmail');
+        const inputCompany = document.getElementById('inputCompany');
+        const inputService = document.getElementById('inputService');
+        const inputBudget = document.getElementById('inputBudget');
+        const inputMessage = document.getElementById('inputMessage');
+
+        const errorMap = {
+          name: { input: inputName, el: document.getElementById('errorName') },
+          email: { input: inputEmail, el: document.getElementById('errorEmail') },
+          company: { input: inputCompany, el: document.getElementById('errorCompany') },
+          message: { input: inputMessage, el: document.getElementById('errorMessage') },
+        };
+
+        const closeMessageFormBtn = document.getElementById('closeMessageFormBtn');
+        const quickMessageDrawer = document.getElementById('quickMessageDrawer');
+        const briefSelectionBanner = document.getElementById('briefSelectionBanner');
+        const briefSelectionText = document.getElementById('briefSelectionText');
+        const briefSelectionClear = document.getElementById('briefSelectionClear');
+        let lastAutoPrefilledMessage = '';
+
+        function setQuickDrawerOpen(open) {
+          if (!quickMessageDrawer) return;
+          quickMessageDrawer.classList.toggle('is-open', open);
+          quickMessageDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
 
         let contactHighlightTimer = null;
         function focusContactMessageBox(event) {
           const messageBox = document.getElementById('openMessageFormBtn');
           if (!messageBox) return;
           if (event) event.preventDefault();
+          setQuickDrawerOpen(false);
           messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           if (window.history && typeof window.history.replaceState === 'function') {
             window.history.replaceState(null, '', '#openMessageFormBtn');
@@ -8633,6 +8663,231 @@
             messageBox.focus({ preventScroll: true });
           }, 360);
         }
+
+        if (closeMessageFormBtn) {
+          closeMessageFormBtn.addEventListener('click', () => {
+            setQuickDrawerOpen(false);
+          });
+        }
+
+        if (briefSelectionClear) {
+          briefSelectionClear.addEventListener('click', () => {
+            if (briefSelectionBanner) briefSelectionBanner.hidden = true;
+            if (inputMessage && inputMessage.value.trim() === lastAutoPrefilledMessage.trim()) {
+              inputMessage.value = '';
+            }
+            lastAutoPrefilledMessage = '';
+          });
+        }
+
+        const handoffZaloLink = document.getElementById('handoffZaloLink');
+        const handoffEmailLink = document.getElementById('handoffEmailLink');
+        const handoffCopyBtn = document.getElementById('handoffCopyBtn');
+        const handoffZaloHint = document.getElementById('handoffZaloHint');
+        const successTitleEl = document.getElementById('successTitle');
+        const successDescEl = document.getElementById('successDesc');
+        let lastSubmittedRecord = null;
+        let handoffCopyTimer = null;
+
+        function applyBriefPrefillToDrawer(prefill) {
+          if (inputService) {
+            const matchService = Array.from(inputService.options).find(
+              (opt) => opt.value === prefill.service
+            );
+            if (matchService) inputService.value = matchService.value;
+          }
+          if (inputBudget) {
+            const matchBudget = Array.from(inputBudget.options).find(
+              (opt) => opt.value === prefill.budget
+            );
+            if (matchBudget) inputBudget.value = matchBudget.value;
+          }
+          if (
+            inputMessage &&
+            (!inputMessage.value.trim() ||
+              inputMessage.value.trim() === lastAutoPrefilledMessage.trim())
+          ) {
+            inputMessage.value = prefill.message;
+            lastAutoPrefilledMessage = prefill.message;
+          }
+          if (briefSelectionBanner && briefSelectionText) {
+            briefSelectionText.textContent = `${t().contact.selectionPrefix}${prefill.badgeText}`;
+            briefSelectionBanner.hidden = false;
+          }
+          applyErrors({});
+          setQuickDrawerOpen(true);
+          formSuccess.classList.remove('is-visible');
+          contactForm.style.display = 'block';
+          const contactSection = document.getElementById('lien-he');
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          setTimeout(() => inputName.focus(), 360);
+        }
+
+        function openPrefilledBrief(input) {
+          const prefill = buildBriefPrefill(input, currentLocale);
+          applyBriefPrefillToDrawer(prefill);
+        }
+
+        function openMultiItemBrief(items) {
+          if (!items || items.length === 0) return;
+          const prefill = buildMultiItemBriefPrefill(items, currentLocale);
+          applyBriefPrefillToDrawer(prefill);
+        }
+
+        function validateInquiryForm(data) {
+          const errCopy = t().contact.form.errors;
+          const errors = {};
+          if (data.name.trim().length < 2) {
+            errors.name = errCopy.name;
+          }
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+          if (!data.email.trim() || !emailPattern.test(data.email.trim())) {
+            errors.email = errCopy.email;
+          }
+          if (data.company.trim().length < 2) {
+            errors.company = errCopy.company;
+          }
+          if (data.message.trim().length < 10) {
+            errors.message = errCopy.message;
+          }
+          return { valid: Object.keys(errors).length === 0, errors };
+        }
+
+        function applyErrors(errors) {
+          Object.keys(errorMap).forEach((key) => {
+            const { input, el } = errorMap[key];
+            const msg = errors[key] || '';
+            el.textContent = msg;
+            input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          });
+        }
+
+        Object.keys(errorMap).forEach((key) => {
+          errorMap[key].input.addEventListener('input', () => {
+            errorMap[key].el.textContent = '';
+            errorMap[key].input.setAttribute('aria-invalid', 'false');
+          });
+        });
+
+        function showSuccessView(record) {
+          lastSubmittedRecord = record;
+          const sCopy = t().contact.success;
+          const fCopy = t().contact.form;
+          const displayService = fCopy.serviceOptions[record.service] || record.service;
+          const displayBudget = fCopy.budgetOptions[record.budget] || record.budget;
+
+          contactForm.style.display = 'none';
+          if (briefSelectionBanner) briefSelectionBanner.hidden = true;
+          formSuccess.classList.add('is-visible');
+          successRef.textContent = `${sCopy.refPrefix}${record.ref}`;
+          if (successTitleEl) successTitleEl.textContent = sCopy.title;
+          if (successDescEl) successDescEl.textContent = sCopy.desc;
+
+          successSummary.innerHTML = `
+            <div><strong>${escapeHtml(sCopy.contactLabel)}</strong> ${escapeHtml(record.name)} (${escapeHtml(record.email)})</div>
+            <div><strong>${escapeHtml(sCopy.companyLabel)}</strong> ${escapeHtml(record.company)}</div>
+            <div><strong>${escapeHtml(sCopy.serviceLabel)}</strong> ${escapeHtml(displayService)}</div>
+            <div><strong>${escapeHtml(sCopy.budgetLabel)}</strong> ${escapeHtml(displayBudget)}</div>
+          `;
+
+          const localizedRecord = { ...record, service: displayService, budget: displayBudget };
+          if (handoffZaloLink) {
+            handoffZaloLink.textContent = sCopy.zaloHandoffBtn;
+          }
+          if (handoffEmailLink) {
+            handoffEmailLink.textContent = sCopy.emailHandoffBtn;
+            handoffEmailLink.setAttribute(
+              'href',
+              buildBriefMailtoUrl(localizedRecord, 'ntl056473@gmail.com', currentLocale)
+            );
+          }
+          if (handoffCopyBtn) {
+            handoffCopyBtn.textContent = sCopy.copyBriefBtn;
+          }
+          if (handoffZaloHint) {
+            handoffZaloHint.hidden = true;
+            handoffZaloHint.textContent = '';
+          }
+        }
+
+        if (handoffZaloLink) {
+          handoffZaloLink.addEventListener('click', () => {
+            if (!lastSubmittedRecord) return;
+            const fCopy = t().contact.form;
+            const localizedRecord = {
+              ...lastSubmittedRecord,
+              service: fCopy.serviceOptions[lastSubmittedRecord.service] || lastSubmittedRecord.service,
+              budget: fCopy.budgetOptions[lastSubmittedRecord.budget] || lastSubmittedRecord.budget,
+            };
+            copyTextToClipboard(formatBriefForShare(localizedRecord, currentLocale));
+            if (handoffZaloHint) {
+              handoffZaloHint.textContent = t().contact.success.zaloCopiedHint;
+              handoffZaloHint.hidden = false;
+            }
+          });
+        }
+
+        if (handoffCopyBtn) {
+          handoffCopyBtn.addEventListener('click', () => {
+            if (!lastSubmittedRecord) return;
+            const fCopy = t().contact.form;
+            const localizedRecord = {
+              ...lastSubmittedRecord,
+              service: fCopy.serviceOptions[lastSubmittedRecord.service] || lastSubmittedRecord.service,
+              budget: fCopy.budgetOptions[lastSubmittedRecord.budget] || lastSubmittedRecord.budget,
+            };
+            copyTextToClipboard(formatBriefForShare(localizedRecord, currentLocale));
+            handoffCopyBtn.classList.add('is-copied');
+            handoffCopyBtn.textContent = t().contact.success.copiedBriefBtn;
+            if (handoffCopyTimer) clearTimeout(handoffCopyTimer);
+            handoffCopyTimer = setTimeout(() => {
+              handoffCopyBtn.classList.remove('is-copied');
+              handoffCopyBtn.textContent = t().contact.success.copyBriefBtn;
+            }, 2200);
+          });
+        }
+
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = {
+            name: inputName.value,
+            email: inputEmail.value,
+            company: inputCompany.value,
+            service: inputService.value,
+            budget: inputBudget.value,
+            message: inputMessage.value,
+          };
+
+          const result = validateInquiryForm(data);
+          applyErrors(result.errors);
+          if (!result.valid) {
+            const firstInvalid = Object.keys(result.errors)[0];
+            if (firstInvalid && errorMap[firstInvalid]) {
+              errorMap[firstInvalid].input.focus();
+            }
+            return;
+          }
+
+          const ref = 'NTL-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+          const record = { ...data, ref, submittedAt: new Date().toISOString() };
+          try {
+            localStorage.setItem('ntl_dezign_last_brief', JSON.stringify(record));
+          } catch (_) {
+            // Ignore storage unavailability
+          }
+          showSuccessView(record);
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+          contactForm.reset();
+          applyErrors({});
+          lastSubmittedRecord = null;
+          formSuccess.classList.remove('is-visible');
+          contactForm.style.display = 'block';
+          inputName.focus();
+        });
 
         if (copyEmailBtn) {
           let copyResetTimer = null;
@@ -9013,6 +9268,52 @@
               const emailVal = copyEmailBtn.dataset.copyEmail || 'ntl056473@gmail.com';
               copyEmailLabel.textContent = `${copy.contact.copyEmailPrefix}${emailVal}`;
             }
+
+            const drawerTitle = contactSec.querySelector('.contact-quick-title');
+            if (drawerTitle) drawerTitle.textContent = copy.contact.drawerTitle;
+            if (closeMessageFormBtn) {
+              closeMessageFormBtn.setAttribute('aria-label', copy.contact.drawerCloseAria);
+            }
+            if (briefSelectionClear) {
+              briefSelectionClear.textContent = copy.contact.selectionClear;
+            }
+
+            const fCopy = copy.contact.form;
+            const setLabel = (forId, text) => {
+              const lbl = contactSec.querySelector(`label[for="${forId}"]`);
+              if (lbl) lbl.textContent = text;
+            };
+            setLabel('inputName', fCopy.nameLabel);
+            setLabel('inputEmail', fCopy.emailLabel);
+            setLabel('inputCompany', fCopy.companyLabel);
+            setLabel('inputService', fCopy.serviceLabel);
+            setLabel('inputBudget', fCopy.budgetLabel);
+            setLabel('inputMessage', fCopy.messageLabel);
+
+            if (inputName) inputName.placeholder = fCopy.namePlaceholder;
+            if (inputEmail) inputEmail.placeholder = fCopy.emailPlaceholder;
+            if (inputCompany) inputCompany.placeholder = fCopy.companyPlaceholder;
+            if (inputMessage) inputMessage.placeholder = fCopy.messagePlaceholder;
+
+            if (inputService) {
+              Array.from(inputService.options).forEach((opt) => {
+                if (fCopy.serviceOptions[opt.value]) {
+                  opt.textContent = fCopy.serviceOptions[opt.value];
+                }
+              });
+            }
+            if (inputBudget) {
+              Array.from(inputBudget.options).forEach((opt) => {
+                if (fCopy.budgetOptions[opt.value]) {
+                  opt.textContent = fCopy.budgetOptions[opt.value];
+                }
+              });
+            }
+            const formNote = contactSec.querySelector('.form-note');
+            if (formNote) formNote.textContent = fCopy.ndaNote;
+            const submitBtn = document.getElementById('submitBriefBtn');
+            if (submitBtn) submitBtn.textContent = fCopy.submitBtn;
+            if (resetFormBtn) resetFormBtn.textContent = copy.contact.success.resetBtn;
           }
 
           // Footer
@@ -9047,6 +9348,9 @@
           renderPricing(false);
           if (lightbox.classList.contains('is-open') && activeLightboxProject) {
             renderLightboxContent(activeLightboxProject);
+          }
+          if (formSuccess && formSuccess.classList.contains('is-visible') && lastSubmittedRecord) {
+            showSuccessView(lastSubmittedRecord);
           }
         }
 
